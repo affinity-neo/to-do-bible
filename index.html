@@ -3175,7 +3175,7 @@ var VIDEOS = {
     P.gr = Array.isArray(P.gr) ? P.gr : [];
     var count = PETS.filter(function(p){ return P.own.indexOf(p.id) >= 0; }).length;
     var marker = 'winter_theme_pet_pair_reward_v1';
-    if (Date.now() > new Date('2026-11-27T12:00:00+09:00').getTime() && String(user || '').replace(/\\s+/g, '') !== '선혜') return false;
+    if (Date.now() > new Date('2026-11-27T12:00:00+09:00').getTime() && String(user || '').replace(/\s+/g, '') !== '선혜') return false;
     if (count < 2 || P.gr.indexOf(marker) >= 0 || P.own.indexOf('t_winter') >= 0) return false;
     P.own.push('t_winter'); P.gr.push(marker); saveLocal();
     cloud({own:union('t_winter'),gr:union(marker)});
