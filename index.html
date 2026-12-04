@@ -538,7 +538,7 @@ main{position:relative;z-index:1}
 <body>
 <main>
   <header><div class="date" id="date"></div><h1 id="title"></h1><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button id="unifiedTodoOpen" type="button" aria-controls="unifiedTodoPanel" aria-expanded="false" style="display:inline-block;padding:9px 14px;border:0;border-radius:999px;background:var(--hl);color:var(--fg);font:600 .85rem var(--ui);cursor:pointer">To do 쓰러 가기</button></div></header>
-<button id="winterLaunchBanner" type="button" aria-label="반려동물 두 마리 구매하고 겨울 테마 받기, 11월 27일 정오 마감"><span class="winter-promo-copy"><small>❄ WINTER SPECIAL · LIMITED REWARD</small><strong>반려동물 2마리 구매하면<br>겨울 테마 무료 증정!</strong><b>🐾 두 마리 모으고 겨울 왕국을 만나 보세요</b><em>⏰ 11월 27일 오후 12시까지</em></span><span class="winter-promo-art" aria-hidden="true">🐰❄️</span></button>
+
 
   <div class="player">
     <div class="row">
@@ -3169,18 +3169,8 @@ var VIDEOS = {
   function slotItems(t) { return ITEMS.filter(function (i) { return i.s === t; }); }
   function tabList(t) { return t === 'ch' ? CHARS : t === 'theme' ? THEMES : t === 'font' ? FONTS : t === 'pet' ? PETS : slotItems(t); }
   function curOf(t) { return (t === 'ch' || t === 'theme' || t === 'font' || t === 'pet') ? 'gc' : 'wc'; }
-  function grantWinterThemeForPets() {
-    if (!P) return false;
-    P.own = Array.isArray(P.own) ? P.own : [];
-    P.gr = Array.isArray(P.gr) ? P.gr : [];
-    var count = PETS.filter(function(p){ return P.own.indexOf(p.id) >= 0; }).length;
-    var marker = 'winter_theme_pet_pair_reward_v1';
-    if (Date.now() > new Date('2026-11-27T12:00:00+09:00').getTime() && String(user || '').replace(/\s+/g, '') !== '선혜') return false;
-    if (count < 2 || P.own.indexOf('t_winter') >= 0) return false;
-    P.own.push('t_winter'); P.gr.push(marker); saveLocal();
-    cloud({own:union('t_winter'),gr:union(marker)});
-    return true;
-  }
+  // 겨울 왕국은 2026-11-27 12:00에 종료된 시즌 한정 테마입니다. 기존 보유자의 적용은 유지하고 신규 지급은 중단합니다.
+  function grantWinterThemeForPets() { return false; }
   function tabCount(t) { var h = 0, n = 0; tabList(t).forEach(function (it) { if (it.p > 0) { n++; if (P.own.indexOf(it.id) >= 0) h++; } }); if (t === 'theme') { n++; if (P.own.indexOf('t_winter') >= 0) h++; } return [h, n]; }
   function collTotal() { var h = 0, n = 0; ['ch', 'hat', 'face', 'neck', 'theme', 'font', 'pet'].forEach(function (t) { var c = tabCount(t); h += c[0]; n += c[1]; }); return [h, n]; }
   function collPct() { var c = collTotal(); return c[1] ? Math.floor(c[0] / c[1] * 100) : 0; }
@@ -3751,9 +3741,9 @@ var VIDEOS = {
       b.innerHTML = t[1] + (c ? '<span class="tc">' + c + '</span>' : ''); if (t[0] === shopTab) b.className = 'on';
       b.onclick = function () { shopTab = t[0]; pend = ''; meMsg(''); renderShop(); }; tb.appendChild(b);
     });
-    var INFO = { ch: '영웅·전설 캐릭터는 완료 코인으로 구매해요. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.', theme: '반려동물을 두 마리 모으면 겨울 왕국 테마를 선물로 드려요.', font: '등급에 따라 구매 코인이 달라져요.', pet: '내 캐릭터 곁을 졸졸 따라다니는 전신 반려동물이에요. 말씀 화면과 TO-DO 프로필에서 함께 보여요. 모든 반려동물은 정가로 구매할 수 있어요.', ach: '업적을 달성하면 레벨이 올라요.', rank: '현재 보유한 코인 수를 기준으로 실시간으로 바뀌는 순위예요.' };
+    var INFO = { ch: '영웅·전설 캐릭터는 완료 코인으로 구매해요. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.', theme: '겨울 왕국은 11월 27일 정오에 종료된 시즌 한정 테마예요. 기존에 보유한 경우에만 적용할 수 있어요.', font: '등급에 따라 구매 코인이 달라져요.', pet: '내 캐릭터 곁을 졸졸 따라다니는 전신 반려동물이에요. 말씀 화면과 TO-DO 프로필에서 함께 보여요. 모든 반려동물은 정가로 구매할 수 있어요.', ach: '업적을 달성하면 레벨이 올라요.', rank: '현재 보유한 코인 수를 기준으로 실시간으로 바뀌는 순위예요.' };
     var infoEl = document.getElementById('sinfo');
-    infoEl.innerHTML = shopTab === 'pet' ? '<div style="margin-top:8px">'+INFO.pet+'</div>' : shopTab === 'theme' ? '<div class="winter-promo"><span class="wp-kicker">AFFINITY NEO · LIMITED SEASON REWARD</span><h2>겨울 왕국이 찾아왔어요 ❄️</h2><p>반려동물 친구 두 마리를 모으면, 눈이 펑펑 내리는 겨울 테마를 무료 선물로 드려요. 말씀 화면과 TO-DO에서 함께 즐겨 보세요.</p><div class="wp-gift">🐾 반려동물 2마리 수집 <strong>→ 겨울 테마 증정</strong></div><span class="wp-art">🐇</span></div><div style="margin:0 0 10px;color:#5b7f9c;font-size:11px;font-weight:700">WINTER WONDERLAND · 눈 내리는 배경 · 설경 장식 · 반짝이는 눈꽃</div>' + INFO.theme : (INFO[shopTab] || '영웅·전설 등급은 완료 코인으로 구매해요. 예수님은 특별 전설 캐릭터입니다. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.');
+    infoEl.innerHTML = shopTab === 'pet' ? '<div style="margin-top:8px">'+INFO.pet+'</div>' : shopTab === 'theme' ? '<div style="margin:0 0 10px;padding:12px 14px;border:1px solid #d7e2eb;border-radius:12px;background:#f7f9fb;color:#637789;font-size:12px;font-weight:700">❄️ 시즌 종료 · 2026년 11월 27일 정오 이후 신규 획득 불가<br><span style="font-weight:500">기존 보유자만 겨울 왕국 테마를 적용할 수 있어요.</span></div><div style="margin:0 0 10px;color:#5b7f9c;font-size:11px;font-weight:700">WINTER WONDERLAND · 눈 내리는 배경 · 설경 장식 · 반짝이는 눈꽃</div>' + INFO.theme : (INFO[shopTab] || '영웅·전설 등급은 완료 코인으로 구매해요. 예수님은 특별 전설 캐릭터입니다. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.');
     var grid = document.getElementById('sgrid'), board = document.getElementById('sboard'), sc = document.getElementById('scol');
     if (shopTab === 'rank' || shopTab === 'ach') { sc.hidden = true; grid.hidden = true; board.hidden = false; if (shopTab === 'rank') renderBoard(); else renderAch(); return; }
     var cc = tabCount(shopTab), pc = cc[1] ? Math.round(cc[0] / cc[1] * 100) : 0, full = cc[1] > 0 && cc[0] >= cc[1];
@@ -3788,9 +3778,9 @@ var VIDEOS = {
       var card = document.createElement('div'); card.className = 'sc' + (on ? ' on' : '') + (owned && it.p > 0 ? ' owned' : '') + (rk ? ' r-' + rk : '');
       card.appendChild(pvNode(it, shopTab));
       if (rk) card.insertAdjacentHTML('afterbegin', '<span class="rb">' + RLAB[rk] + '</span>');
-      card.insertAdjacentHTML('beforeend', '<div class="sn">' + it.n + (winterReward ? '<span style="display:block;font-size:10px;color:#3577a8;margin-top:3px;font-weight:800">' + (owned ? '🎁 반려동물 수집 보상' : '반려동물 ' + Math.min(2,PETS.filter(function(p){return P.own.indexOf(p.id)>=0}).length) + '/2마리 수집 시 지급') + '</span>' : (shopTab === 'pet' && it.id ? '' : ((it.introDeal || (shopTab === 'ch' && premiumIndex >= 0 && premiumIndex < 3)) ? '<span style="display:block;font-size:10px;color:#b7791f;margin-top:2px">입문 할인</span>' : ''))) + '</div>');
+      card.insertAdjacentHTML('beforeend', '<div class="sn">' + it.n + (winterReward ? '<span style="display:block;font-size:10px;color:#3577a8;margin-top:3px;font-weight:800">' + (owned ? '🎁 시즌 종료 전 획득한 테마' : '시즌 종료 · 신규 획득 불가') + '</span>' : (shopTab === 'pet' && it.id ? '' : ((it.introDeal || (shopTab === 'ch' && premiumIndex >= 0 && premiumIndex < 3)) ? '<span style="display:block;font-size:10px;color:#b7791f;margin-top:2px">입문 할인</span>' : ''))) + '</div>');
       var b = document.createElement('button');
-      b.innerHTML = winterReward && !owned ? '반려동물 2마리 모으면 지급' : (on ? (shopTab === 'theme' ? '다시 적용하기' : '사용 중') : owned ? (shopTab === 'theme' ? '적용하기' : '사용하기') : (pend && pend === it.id ? '한 번 더!' : payPrice + (payType === 'sc' ? IC.trophy : (payType === 'gc' ? IC.game : IC.book)))); b.disabled = (on && shopTab !== 'theme') || (winterReward && !owned);
+      b.innerHTML = winterReward && !owned ? '시즌 종료 · 획득 불가' : (on ? (shopTab === 'theme' ? '다시 적용하기' : '사용 중') : owned ? (shopTab === 'theme' ? '적용하기' : '사용하기') : (pend && pend === it.id ? '한 번 더!' : payPrice + (payType === 'sc' ? IC.trophy : (payType === 'gc' ? IC.game : IC.book)))); b.disabled = (on && shopTab !== 'theme') || (winterReward && !owned);
       b.className = (pend && pend === it.id) ? 'conf' : (owned && it.p > 0 ? 'own' : '');
       b.onclick = function () {
         var bought = false;
@@ -3799,7 +3789,7 @@ var VIDEOS = {
           if (pend !== it.id) { pend = it.id; meMsg(it.n + ' - 한 번 더 누르면 구매해요.'); renderShop(); return; }
           pend = ''; P[payType] -= payPrice; P.own.push(it.id); var f = { own: union(it.id) }; if (shopTab === 'ch' && String(user || '').replace(/\s+/g,'') === '선혜') { P.sunhyeOwnedChars = Array.isArray(P.sunhyeOwnedChars) ? P.sunhyeOwnedChars : ['c0']; if (P.sunhyeOwnedChars.indexOf(it.id) < 0) P.sunhyeOwnedChars.push(it.id); f.sunhyeOwnedChars = union(it.id); } f[payType] = inc(-payPrice); if (payType === 'gc') f.coins = inc(-payPrice); if (payType === 'sc') f.completeCoins = inc(-payPrice); cloud(f);
           if (shopTab === 'pet') grantWinterThemeForPets();
-          meMsg(it.n + ' 구매 완료!' + (shopTab === 'pet' && P.own.indexOf('t_winter') >= 0 ? ' 겨울 왕국 테마도 선물로 받았어요!' : '')); bought = true;
+          meMsg(it.n + ' 구매 완료!'); bought = true;
         }
         if (shopTab === 'ch') P.eq.ch = it.id; else if (shopTab === 'theme') P.eq.theme = it.t; else if (shopTab === 'font') P.eq.font = it.f; else if (shopTab === 'pet') P.eq.pet = it.id; else P.eq[shopTab] = it.v;
         saveLocal(); cloud({ eq: P.eq }); applyTheme(); if (shopTab === 'theme') { document.documentElement.setAttribute('data-theme', it.t); try { localStorage.setItem('affinity-season-theme', it.t); } catch (ignore) {} } renderAcct(); syncWalkabout(P.avatarData||''); renderShop();
@@ -3811,8 +3801,6 @@ var VIDEOS = {
   }
   document.getElementById('shopBtn').onclick = openShop;
   var petBanner=document.getElementById('petLaunchBanner');
-  var winterBanner=document.getElementById('winterLaunchBanner');
-  if(winterBanner)winterBanner.onclick=function(){shopTab='theme';openShop();};
   var petFriends=document.querySelector('.pet-poster-friends');if(petFriends)petFriends.innerHTML=['pet_fox','pet_lamb','pet_bunny','pet_puppy'].map(function(id){return petSvg(id,68)}).join('');
   if(petBanner)petBanner.onclick=function(){shopTab='pet';openShop();};
   document.getElementById('shopX').onclick = closeShop;
