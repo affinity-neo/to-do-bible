@@ -481,6 +481,13 @@
 html.shop-only,html.shop-only body{background:transparent!important;margin:0!important;padding:0!important;min-height:100vh!important}.shop-only #app,.shop-only main{display:none!important}.shop-only .shop-ov{display:flex!important;position:fixed!important;inset:0!important;z-index:99999!important;overflow:auto!important;background:radial-gradient(80% 60% at 50% 30%,rgba(120,80,40,.5),rgba(18,10,5,.85))!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;padding:14px 10px!important}.shop-only .shop-ov[hidden]{display:flex!important}
 
 
+
+.snowmidnight-preview{position:relative;height:70px;width:100%;overflow:hidden;border-radius:10px;background:radial-gradient(circle at 20% 15%,#fff 0 1px,transparent 2px),radial-gradient(circle at 78% 25%,#fff 0 1px,transparent 2px),radial-gradient(circle at 62% 8%,#fff 0 1px,transparent 2px),linear-gradient(180deg,#263650,#405675);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#f6f7fb}
+.snowmidnight-preview .sm-tree{position:absolute;bottom:0;left:34%;width:32%;height:72%;background:linear-gradient(90deg,#315b4d,#7ea18a,#315b4d);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.snowmidnight-preview .sm-tree b{position:absolute;left:0;right:0;height:30%;border-bottom:1px solid #c7d7ba}.snowmidnight-preview .sm-tree b:nth-child(1){top:18%}.snowmidnight-preview .sm-tree b:nth-child(2){top:42%}.snowmidnight-preview .sm-tree b:nth-child(3){top:65%}.snowmidnight-preview .sm-tree b:nth-child(4){top:84%}
+.snowmidnight-preview .sm-lights,.snowmidnight-preview .sm-ornaments{position:absolute;z-index:2;left:0;right:0;text-align:center;font-size:9px;color:#ffe7a4;letter-spacing:1px}.snowmidnight-preview .sm-lights{top:38%}.snowmidnight-preview .sm-ornaments{top:54%;color:#ffb8b8}
+.snowmidnight-preview strong{position:relative;z-index:3;font-size:8px;letter-spacing:1px;text-shadow:0 1px 3px #111}.snowmidnight-preview small{position:relative;z-index:3;font-size:7px;color:#e1e9f6;text-shadow:0 1px 3px #111}
+
 /* Snowy Midnight: layered tree scene and personal ornament editor */
 #christmasTreeEditor{margin:14px 0 18px;padding:14px;border:1px solid #526889;border-radius:18px;background:#14213c;color:#edf3ff;font-family:'Noto Sans KR',sans-serif}
 .ctree-intro{display:grid;gap:4px;margin-bottom:12px}.ctree-intro strong{font-size:15px;color:#fff}.ctree-intro span{font-size:11px;line-height:1.5;color:#c3d2e9}
@@ -3364,6 +3371,7 @@ var VIDEOS = {
   function pvNode(it, tab) {
     var d = document.createElement('div');
     if (tab === 'theme' && it.t === 'winter') d.innerHTML = '<div class="season-preview winter-preview"><span class="mountain m1"></span><span class="mountain m2"></span><span class="pine p1">♠</span><span class="pine p2">♠</span><span class="pine p3">♠</span><span class="snow-pile"></span><span class="snowflake s1">❄</span><span class="snowflake s2">❄</span><span class="snowflake s3">✦</span><b>WINTER WONDERLAND</b><small>눈 내리는 겨울 왕국</small></div>';
+    else if (tab === 'theme' && it.t === 'snowmidnight') d.innerHTML = '<div class="snowmidnight-preview"><i class="sm-snow"></i><i class="sm-tree"><b></b><b></b><b></b><b></b></i><i class="sm-lights">✦　●　✦　●　✦</i><i class="sm-ornaments">●　✿　●　✿　●</i><strong>SNOWY MIDNIGHT</strong><small>나만의 크리스마스 트리</small></div>';
     else if (tab === 'theme') d.innerHTML = '<div class="swatch" style="background:' + it.c[0] + ';border-color:' + it.c[2] + '"><i style="background:' + it.c[2] + '"></i><b style="color:' + it.c[1] + '">가나다</b></div>';
     else if (tab === 'font') d.innerHTML = '<div class="fsw" style="font-family:' + it.ff + '">말씀</div>';
     else if (tab === 'pet') { d.className='pet-preview'; d.style.cssText='height:70px;display:grid;place-items:center;flex:none'; d.innerHTML=it.id ? petSvg(it.id,64) : '<span style="font-size:30px;color:#aaa">＋</span>'; return d; }
