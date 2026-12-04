@@ -623,7 +623,78 @@ main{position:relative;z-index:1}
 @media(max-width:430px){#christmasLaunchBanner .christmas-pet-sample{width:55px;height:53px}#christmasLaunchBanner .christmas-pet-sample svg{width:49px!important;height:51px!important}}
 @media(prefers-reduced-motion:reduce){:root[data-theme="snowmidnight"] body::before{animation:none}}
 </style>
-</style></head>
+</style>
+<style id="snowmidnight-light-tree-overrides">
+:root[data-theme="snowmidnight"]{--bg:#f4f3eb;--fg:#394b5b;--muted:#748695;--accent:#668e7e;--line:#d8dfd8;--hl:#e5ece5;--card:#fffdf7}
+:root[data-theme="snowmidnight"] body{background:#547b94!important;color:#394b5b!important;background-image:linear-gradient(180deg,#638ba2 0%,#7b9eb0 62%,#d8e2dc 100%)!important;background-attachment:fixed}
+:root[data-theme="snowmidnight"] body::before{inset:0;opacity:.26;background-image:radial-gradient(2px 2px at 8% 12%,#fff 98%,transparent),radial-gradient(2px 2px at 32% 28%,#fff 98%,transparent),radial-gradient(2px 2px at 58% 8%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 34%,#fff 98%,transparent),radial-gradient(2px 2px at 21% 66%,#fff 98%,transparent),radial-gradient(2px 2px at 72% 74%,#fff 98%,transparent);background-size:310px 350px;animation:snowmidnightDrift 22s linear infinite;filter:none}
+:root[data-theme="snowmidnight"] body::after{left:-5vw;right:-5vw;bottom:-8px;height:48px;z-index:0;background:radial-gradient(140px 20px at 10% 100%,#f8f5eb 98%,transparent 100%),radial-gradient(180px 23px at 36% 100%,#f4f2e9 98%,transparent 100%),radial-gradient(160px 21px at 69% 100%,#faf8ef 98%,transparent 100%),radial-gradient(160px 22px at 94% 100%,#f3f2e9 98%,transparent 100%);filter:none}
+:root[data-theme="snowmidnight"] main{background:linear-gradient(180deg,#f8f7efed,#f3f2e9ed)!important;color:#394b5b!important;border-left:1px solid #ffffff88;border-right:1px solid #ffffff88;box-shadow:0 0 52px #2c4c5e33}
+:root[data-theme="snowmidnight"] h1,:root[data-theme="snowmidnight"] .date{color:#394f61!important}
+:root[data-theme="snowmidnight"] .player{background:#f4f3eb!important;color:#394b5b!important;border-color:#d8dfd8}
+:root[data-theme="snowmidnight"] .row button{color:#42596a;border-color:#b9c8ca}
+:root[data-theme="snowmidnight"] #play{background:#668e7e;color:#fff}
+:root[data-theme="snowmidnight"] .speed button{color:#42596a;border-color:#b9c8ca}
+:root[data-theme="snowmidnight"] .speed button.on{background:#668e7e;color:#fff}
+:root[data-theme="snowmidnight"] .verse{color:#394b5b!important}
+:root[data-theme="snowmidnight"] .verse sup{color:#668e7e}
+:root[data-theme="snowmidnight"] .verse.on{background:#e4ebe3}
+:root[data-theme="snowmidnight"] .chnav{border-color:#c7d2d0}
+:root[data-theme="snowmidnight"] .chnav a{color:#405667;border-color:#b9c8ca}
+:root[data-theme="snowmidnight"] .chnav #chToday{background:#668e7e;color:#fff}
+:root[data-theme="snowmidnight"] .shopbtn{background:#edf1e9;color:#476b5e;border-color:#cdd9cf}
+@keyframes snowmidnightDrift{from{transform:translateY(-2vh)}to{transform:translateY(8vh)}}
+#snowmidnightTreePage{position:fixed;left:14px;bottom:14px;z-index:35;width:auto;height:auto;pointer-events:none}
+#snowmidnightTreePage[hidden]{display:none}
+#snowmidnightTreeTrigger{pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:76px;height:88px;padding:5px;border:1px solid #d7dfd7;border-radius:20px;background:#fbf8efed;box-shadow:0 4px 14px #344d5b22;cursor:pointer;color:#516e62;font:800 8px/1 'Noto Sans KR',sans-serif;letter-spacing:1px}
+#snowmidnightTreeTrigger .mini-tree{font-size:47px;line-height:1.1;filter:drop-shadow(0 2px 1px #0002)}
+#snowmidnightTreeModal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;pointer-events:auto}
+#snowmidnightTreeModal[hidden]{display:none}
+.ctree-modal-backdrop{position:absolute;inset:0;background:#263d4d70;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.ctree-modal-panel{position:relative;z-index:1;width:min(540px,100%);max-height:min(92vh,850px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #dce2d9;border-radius:24px;background:#faf8f0;box-shadow:0 22px 65px #1c334655}
+.ctree-modal-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:#edf1e9;border-bottom:1px solid #dce2d9;color:#405b50}
+.ctree-modal-head div{display:grid;gap:3px}.ctree-modal-head strong{font-size:16px}.ctree-modal-head small{font-size:11px;color:#7b8a84}
+.ctree-modal-head button{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #dce2d9;color:#53685e;font-size:23px;line-height:1}
+#christmasTreeEditor{overflow:auto;overscroll-behavior:contain;padding:14px;background:#faf8f0}
+.ctree-intro{display:grid;gap:4px;margin-bottom:10px}.ctree-intro strong{font-size:15px;color:#425d50}.ctree-intro span{font-size:11px;line-height:1.5;color:#7e8e84}
+.ctree-stage{position:relative;width:100%;max-width:390px;margin:0 auto;aspect-ratio:4/5;overflow:hidden;border:1px solid #b9ccd0;border-radius:17px;background:linear-gradient(180deg,#678da4 0%,#83a5b4 70%,#dce5dc 100%);isolation:isolate;box-shadow:0 4px 14px #324f5b22}
+.ctree-stage:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(2px 2px at 9% 12%,#fff 98%,transparent),radial-gradient(2px 2px at 26% 28%,#fff 98%,transparent),radial-gradient(2px 2px at 44% 9%,#fff 98%,transparent),radial-gradient(2px 2px at 70% 17%,#fff 98%,transparent),radial-gradient(2px 2px at 90% 38%,#fff 98%,transparent),radial-gradient(2px 2px at 13% 65%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 70%,#fff 98%,transparent);background-size:150px 190px;opacity:.65}
+.ctree-title{position:absolute;top:4%;left:0;right:0;text-align:center;font:900 9px/1.2 'Noto Sans KR',sans-serif;letter-spacing:2px;color:#f9f5e9;text-shadow:0 1px 3px #36556a66}
+.ctree-star{position:absolute;top:11%;left:calc(50% - 12px);font-size:27px;color:#f5d77f;text-shadow:0 1px 3px #845f3555}
+.ctree-tree-shape{position:absolute;left:13%;top:19%;width:74%;height:69%;filter:drop-shadow(0 7px 4px #31483a44)}
+.ctree-tree-shape:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#527d67,#9cb99a 48%,#5c896f);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ctree-tree-shape i{position:absolute;left:50%;transform:translateX(-50%);height:32%;background:linear-gradient(100deg,#527b64,#a4c09e 48%,#59846b);clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:2px solid #c0d0a9}
+.ctree-tree-shape i:nth-child(1){top:8%;width:54%}.ctree-tree-shape i:nth-child(2){top:27%;width:72%}.ctree-tree-shape i:nth-child(3){top:48%;width:88%}.ctree-tree-shape i:nth-child(4){top:68%;width:100%}
+.ctree-trunk{position:absolute;left:45%;top:84%;width:10%;height:8%;background:#97704e;border-radius:2px}
+.ctree-ground{position:absolute;bottom:0;left:0;right:0;height:8%;background:linear-gradient(#faf8ef,#e7e5d8);border-radius:50% 50% 0 0}
+.ctree-stage .ctree-sky-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 22% 33%,#fff5df 98%,transparent),radial-gradient(2px 2px at 78% 48%,#fff5df 98%,transparent);opacity:.75}
+.ctree-slot{width:50px;height:50px;border:2px solid #f6e5b6;background:#fffaf0ed;box-shadow:0 2px 7px #37534444}
+.ctree-slot.selected{outline:3px solid #fffaf0;box-shadow:0 0 0 5px #e3c97977,0 3px 10px #37534444}
+.ctree-slot canvas{width:45px;height:43px;object-fit:contain}.ctree-slot svg{width:44px!important;height:45px!important;object-fit:contain}
+.ctree-garland,.ctree-garland:after{display:none!important}
+.ctree-picker{margin:13px auto 0;max-width:390px;padding:13px;border:1px solid #dce2d9;border-radius:16px;background:#f1f3eb;color:#43584f}
+.ctree-picker-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#425d50;margin-bottom:9px}
+.ctree-remove{border:1px solid #d4ded7;border-radius:9px;background:#fff;color:#63766a;padding:6px 10px;font-size:10px}
+.ctree-tabs{display:flex;gap:6px;margin-bottom:10px}.ctree-tabs button{flex:1;padding:8px 4px;border:1px solid #d5dfd7;border-radius:9px;background:#fff;color:#64766a;font-size:10px}.ctree-tabs button.on{background:#668e7e;color:#fff;border-color:#668e7e;font-weight:800}
+.ctree-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.ctree-choice{min-width:0;min-height:85px;padding:6px 3px;border:1px solid #d8e1d9;border-radius:11px;background:#fffdf7;color:#4b6055;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;line-height:1.25}
+.ctree-choice canvas{width:48px;height:45px;object-fit:contain}.ctree-choice svg{width:45px!important;height:45px!important}
+.ctree-choice span{max-width:100%;overflow-wrap:anywhere}.ctree-choice small{font-size:8px;color:#668e7e}
+.ctree-choice.on{border:2px solid #7fa58e;background:#edf4eb}
+.ctree-choice.locked{background:#f1f2ed;border-style:dashed;color:#829087}
+.ctree-choice.locked small{color:#a06f44;font-weight:800}
+.ctree-accessories{margin-top:12px;padding-top:10px;border-top:1px solid #d5dfd7;color:#425d50;font-size:11px}
+.ctree-acc-groups{display:grid;gap:8px;margin-top:7px}
+.ctree-acc-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.ctree-acc-row>span{width:34px;color:#718278;font-size:10px}
+.ctree-acc-row button{padding:5px 7px;border:1px solid #d6dfd8;border-radius:8px;background:#fff;color:#607269;font-size:9px}
+.ctree-acc-row button.on{background:#668e7e;color:#fff;border-color:#668e7e}
+.ctree-acc-row button.locked{border-style:dashed;color:#a06f44;background:#f5eee4}
+.ctree-shop-hint{margin-top:12px;padding:11px 12px;border-radius:12px;background:#e9eee6;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#68796e;font-size:10px;line-height:1.4}
+.ctree-shop-hint button{flex:none;border-radius:9px;padding:8px 11px;background:#668e7e;color:#fff;font-size:10px;font-weight:800}
+@media(max-width:430px){#snowmidnightTreePage{left:8px;bottom:12px}#snowmidnightTreeTrigger{width:62px;height:72px;border-radius:16px}#snowmidnightTreeTrigger .mini-tree{font-size:39px}.ctree-slot{width:43px;height:43px}.ctree-slot canvas{width:38px;height:36px}.ctree-slot svg{width:38px!important;height:39px!important}.ctree-options{grid-template-columns:repeat(3,minmax(0,1fr))}.ctree-modal-panel{max-height:94vh}.ctree-modal-head{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){:root[data-theme="snowmidnight"] body::before{animation:none}}
+</style>
+</head>
 <body>
 <main>
   <header><div class="date" id="date"></div><h1 id="title"></h1><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button id="unifiedTodoOpen" type="button" aria-controls="unifiedTodoPanel" aria-expanded="false" style="display:inline-block;padding:9px 14px;border:0;border-radius:999px;background:var(--hl);color:var(--fg);font:600 .85rem var(--ui);cursor:pointer">To do 쓰러 가기</button></div></header>
@@ -2826,7 +2897,7 @@ var VIDEOS = {
     if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
     r.style.setProperty('--ff', F.ff); r.style.setProperty('--ui', F.ui);
     var treePage = document.getElementById('snowmidnightTreePage');
-    if (treePage) { treePage.hidden = t !== 'snowmidnight'; if (!treePage.hidden && typeof renderChristmasTreeEditor === 'function') renderChristmasTreeEditor(); }
+    if (treePage) { treePage.hidden = t !== 'snowmidnight'; if (treePage.hidden) { var tm=document.getElementById('snowmidnightTreeModal'); if(tm)tm.hidden=true; document.body.style.overflow=''; } else if (typeof renderChristmasTreeEditor === 'function') renderChristmasTreeEditor(); }
     try { localStorage.setItem('affinity-season-theme', t); } catch (ignore) {}
   }
   function chById(id) { if (typeof id === 'number') id = 'c' + id; for (var i = 0; i < CHARS.length; i++) if (CHARS[i].id === id) return CHARS[i]; return CHARS[0]; }
@@ -2984,6 +3055,20 @@ var VIDEOS = {
     P.gr.push(marker);
     saveLocal();
     if (db && user) cloud({wc:45,gr:union(marker)});
+    return true;
+  }
+  function restoreJiyunBalancesOnce(cloudData) {
+    if (!P || String(user || '').replace(/\\s+/g, '') !== '지윤') return false;
+    var marker='jiyun_lost_balance_recovery_221_5_47_20261204_v1';
+    P.gr=Array.isArray(P.gr)?P.gr:[];
+    var localDone=P.gr.indexOf(marker)>=0;
+    var cloudDone=!!(cloudData&&Array.isArray(cloudData.gr)&&cloudData.gr.indexOf(marker)>=0);
+    if(localDone&&(!db||!user||cloudDone)) return false;
+    // 분실된 잔액을 요청한 수치로 한 번만 복구합니다. 누적 통계는 변경하지 않습니다.
+    P.gc=221; P.sc=5; P.wc=47;
+    if(!localDone) P.gr.push(marker);
+    saveLocal();
+    if(db&&user) cloud({gc:221,coins:221,sc:5,completeCoins:5,wc:47,gr:union(marker)});
     return true;
   }
   function grantNamedCharacterOwnershipOnce() {
@@ -3162,7 +3247,7 @@ var VIDEOS = {
   function loadProfile() {
     if (!P) { loadLocal(); restoreRequestedProfile(); }
     applyTheme(); renderAcct(); renderShop();
-    if (!db || !user) { setJiyunWordCoins45Once(); grantNamedCharacterOwnershipOnce(); grantSunhyeRestoredPurchasesOnce(); grantSunhyeLambAndSantaOnce(); grantSunhyeChristmasItemsOnce(); grantWinterThemeForPets(); repairSunhyeCharacterOwnership(); grantChristmasThemeIfEligible(); initAch(); renderAcct(); renderShop(); return; }
+    if (!db || !user) { setJiyunWordCoins45Once(); restoreJiyunBalancesOnce(null); grantNamedCharacterOwnershipOnce(); grantSunhyeRestoredPurchasesOnce(); grantSunhyeLambAndSantaOnce(); grantSunhyeChristmasItemsOnce(); grantWinterThemeForPets(); repairSunhyeCharacterOwnership(); grantChristmasThemeIfEligible(); initAch(); renderAcct(); renderShop(); return; }
     var ref = db.collection('users').doc(uid(user));
     var isCoinCleanupAccount = String(user || '').replace(/\s+/g, '') === '최선혜';
     if (String(user || '').replace(/\s+/g, '') === '최선혜') {
@@ -3194,7 +3279,7 @@ var VIDEOS = {
         var localEq = P && P.eq ? Object.assign({}, P.eq) : null;
         var localAlreadyFixed = Array.isArray(P.gr) && P.gr.indexOf(SC_FIX_MARKER) >= 0;
         var cloudAlreadyFixed = Array.isArray(d.gr) && d.gr.indexOf(SC_FIX_MARKER) >= 0;
-        P = mergeProfile(P, d); normEq(); setJiyunWordCoins45Once(); grantNamedCharacterOwnershipOnce(); grantSunhyeRestoredPurchasesOnce(); grantSunhyeLambAndSantaOnce(); grantSunhyeChristmasItemsOnce(); grantWinterThemeForPets(); repairSunhyeCharacterOwnership(); grantChristmasThemeIfEligible();
+        P = mergeProfile(P, d); normEq(); setJiyunWordCoins45Once(); restoreJiyunBalancesOnce(d); grantNamedCharacterOwnershipOnce(); grantSunhyeRestoredPurchasesOnce(); grantSunhyeLambAndSantaOnce(); grantSunhyeChristmasItemsOnce(); grantWinterThemeForPets(); repairSunhyeCharacterOwnership(); grantChristmasThemeIfEligible();
 
         if (d.bibleCoinResetV1 !== true) { P.bibleCoinResetV1=true; cloud({bibleCoinResetV1:true}); }
         if (localEq && localEq.ch && localEq.ch !== 'c0') P.eq.ch = localEq.ch;
@@ -3225,7 +3310,7 @@ var VIDEOS = {
         ref.set(hydratePayload, { merge: true }).then(function () { watchProfile(ref); }).catch(function () { watchProfile(ref); });
       } else {
         if (isCoinCleanupAccount && P.gr.indexOf(SC_FIX_MARKER) < 0) removeAccidentalSuccessCoins();
-        setJiyunWordCoins45Once(); grantNamedCharacterOwnershipOnce(); grantSunhyeRestoredPurchasesOnce(); grantSunhyeLambAndSantaOnce(); grantWinterThemeForPets(); repairSunhyeCharacterOwnership();
+        setJiyunWordCoins45Once(); restoreJiyunBalancesOnce(null); grantNamedCharacterOwnershipOnce(); grantSunhyeRestoredPurchasesOnce(); grantSunhyeLambAndSantaOnce(); grantWinterThemeForPets(); repairSunhyeCharacterOwnership();
         grantWinterThemeForPets();
         grantSunhyeWordCoinsOnce();
         grantJiminGiftOnce();
@@ -3858,7 +3943,7 @@ var VIDEOS = {
       if (body) body.innerHTML = '<p style="padding:16px;text-align:center">상점을 불러오는 중 문제가 발생했어요. 닫았다가 다시 열어 주세요.</p>';
     }
   }
-  function closeShop() { if (boardWatch) { boardWatch(); boardWatch = null; } if (new URLSearchParams(location.search).get('shop') === '1') { try { window.parent.postMessage('close-tree-shop', '*'); } catch(e) {} return; } document.getElementById('shopOv').hidden = true; document.body.style.overflow = ''; var tm=document.getElementById('snowmidnightTreeModal'); if(tm&&!tm.hidden) renderChristmasTreeEditor(); }
+  function closeShop() { if (boardWatch) { boardWatch(); boardWatch = null; } if (new URLSearchParams(location.search).get('shop') === '1') { try { window.parent.postMessage('close-tree-shop', '*'); } catch(e) {} return; } document.getElementById('shopOv').hidden = true; var tm=document.getElementById('snowmidnightTreeModal'); document.body.style.overflow = tm&&!tm.hidden?'hidden':''; if(tm&&!tm.hidden) renderChristmasTreeEditor(); }
   function renderBoard() {
     if (boardWatch) { boardWatch(); boardWatch = null; }
     var b = document.getElementById('sboard'), tok = ++boardTok;
@@ -4066,6 +4151,12 @@ var VIDEOS = {
     });
   }
   document.getElementById('shopBtn').onclick = openShop;
+  var treeTrigger=document.getElementById('snowmidnightTreeTrigger'),treeModal=document.getElementById('snowmidnightTreeModal');
+  function closeChristmasTreeModal(){if(treeModal)treeModal.hidden=true;document.body.style.overflow=document.getElementById('shopOv')&&!document.getElementById('shopOv').hidden?'hidden':'';}
+  if(treeTrigger)treeTrigger.onclick=function(){if(!treeModal)return;treeModal.hidden=false;document.body.style.overflow='hidden';renderChristmasTreeEditor();};
+  var treeClose=document.getElementById('snowmidnightTreeClose');if(treeClose)treeClose.onclick=closeChristmasTreeModal;
+  var treeBackdrop=document.getElementById('snowmidnightTreeBackdrop');if(treeBackdrop)treeBackdrop.onclick=closeChristmasTreeModal;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&treeModal&&!treeModal.hidden)closeChristmasTreeModal();});
   var christmasBanner=document.getElementById('christmasLaunchBanner');
   if(christmasBanner) christmasBanner.onclick=function(){shopTab='hat';openShop();};
   function paintChristmasSample(id, ch){var el=document.getElementById(id);if(!el)return;var x=el.getContext('2d');x.scale(2,2);drawChar(x,18,38,64,48,ch,'smile',0);drawAcc(x,18,38,64,48,{hat:'tree'},ch);}
