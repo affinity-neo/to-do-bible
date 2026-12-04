@@ -3792,6 +3792,96 @@ var VIDEOS = {
       L.innerHTML = h || '아직 순위에 오른 친구가 없어요.';
     }, function () { if (tok === boardTok) L.textContent = '실시간 순위를 불러오지 못했어요.'; });
   }
+
+  // ---- 스노위 미드나잇: 직접 꾸미는 크리스마스 트리 ----
+  var christmasTreeActiveSlot = 0, christmasTreePickerTab = 'char';
+  var CHRISTMAS_TREE_POS = [
+    {x:50,y:21},{x:31,y:39},{x:68,y:39},{x:43,y:56},
+    {x:58,y:58},{x:27,y:72},{x:73,y:72},{x:50,y:84}
+  ];
+  function christmasTreeSlots() {
+    if (!Array.isArray(P.christmasTree) || P.christmasTree.length !== 8) {
+      P.christmasTree = [
+        {type:'char',id:'c0',accessories:{}},
+        {type:'pet',id:'pet_lamb'},
+        null,null,null,null,null,null
+      ];
+    }
+    return P.christmasTree;
+  }
+  function saveChristmasTree() {
+    saveLocal();
+    if (db && user) cloud({christmasTree:P.christmasTree});
+  }
+  function christmasOwnedChars() {
+    return CHARS.filter(function(ch){return ch.id==='c0'||P.own.indexOf(ch.id)>=0;});
+  }
+  function christmasOwnedPets() {
+    return PETS.filter(function(p){return P.own.indexOf(p.id)>=0;});
+  }
+  function christmasOwnedItems(kind) {
+    return ITEMS.filter(function(it){return (!kind||it.s===kind)&&P.own.indexOf(it.id)>=0;});
+  }
+  function christmasSlotPreview(slot) {
+    if(!slot)return '<span class="ctree-plus">＋</span>';
+    if(slot.type==='pet') { var pet=PETS.find(function(p){return p.id===slot.id;}); return pet?petSvg(pet.id,42):'<span>🐾</span>'; }
+    if(slot.type==='item') { var item=ITEMS.find(function(it){return it.id===slot.id;}); return '<span class="ctree-item-icon">'+(item&&item.s==='hat'?'🎀':item&&item.s==='face'?'✨':'🎁')+'</span>'; }
+    var ch=chById(slot.id),cv=document.createElement('canvas');cv.width=96;cv.height=88;cv.className='ctree-char-canvas';
+    var cx=cv.getContext('2d');drawChar(cx,22,24,52,43,ch,'smile',0);
+    var eq={hat:(slot.accessories||{}).hat||'',face:(slot.accessories||{}).face||'',neck:(slot.accessories||{}).neck||''};
+    drawAcc(cx,22,24,52,43,eq,ch);
+    return cv;
+  }
+  function renderChristmasTreeEditor() {
+    var host=document.getElementById('christmasTreeEditor');if(!host)return;
+    if(P.own.indexOf('t_snowmidnight')<0){host.innerHTML='<div class="ctree-locked">트리 모자와 루돌푸를 모두 구매하면 이 꾸미기 화면이 열려요.</div>';return;}
+    var slots=christmasTreeSlots(),stage=document.createElement('div');
+    stage.className='ctree-stage';
+    stage.innerHTML='<div class="ctree-sky-stars"></div><div class="ctree-garland g1"></div><div class="ctree-garland g2"></div><div class="ctree-tree-shape"><i></i><i></i><i></i><i></i></div><div class="ctree-trunk"></div><div class="ctree-ground"></div><div class="ctree-title">MY CHRISTMAS TREE</div><div class="ctree-star">★</div>';
+    CHRISTMAS_TREE_POS.forEach(function(pos,i){
+      var btn=document.createElement('button');btn.type='button';btn.className='ctree-slot'+(slots[i]?' filled':'')+(i===christmasTreeActiveSlot?' selected':'');
+      btn.style.left=pos.x+'%';btn.style.top=pos.y+'%';btn.setAttribute('aria-label','트리 장식 '+(i+1)+' 선택');
+      var preview=christmasSlotPreview(slots[i]);if(typeof preview==='string')btn.innerHTML=preview;else btn.appendChild(preview);
+      btn.onclick=function(){christmasTreeActiveSlot=i;renderChristmasTreeEditor();};
+      stage.appendChild(btn);
+    });
+    host.innerHTML='<div class="ctree-intro"><strong>나만의 크리스마스 트리</strong><span>트리 위 장식 위치를 눌러 보유한 캐릭터와 아이템으로 직접 꾸며 보세요.</span></div>';
+    host.appendChild(stage);
+    var picker=document.createElement('div');picker.className='ctree-picker';
+    var slot=slots[christmasTreeActiveSlot];
+    picker.innerHTML='<div class="ctree-picker-head"><b>장식 '+(christmasTreeActiveSlot+1)+' 선택</b><button type="button" class="ctree-remove">비우기</button></div><div class="ctree-tabs"><button data-tab="char">캐릭터</button><button data-tab="pet">반려동물</button><button data-tab="item">아이템 장식</button></div><div class="ctree-options"></div><div class="ctree-accessories"></div>';
+    var options=picker.querySelector('.ctree-options');
+    var tabBtns=picker.querySelectorAll('.ctree-tabs button');
+    Array.prototype.forEach.call(tabBtns,function(btn){btn.classList.toggle('on',btn.dataset.tab===christmasTreePickerTab);btn.onclick=function(){christmasTreePickerTab=btn.dataset.tab;renderChristmasTreeEditor();};});
+    var choices=christmasTreePickerTab==='char'?christmasOwnedChars():christmasTreePickerTab==='pet'?christmasOwnedPets():christmasOwnedItems();
+    if(!choices.length)options.innerHTML='<p class="ctree-empty">아직 보유한 항목이 없어요. 상점에서 구매한 뒤 꾸며 주세요.</p>';
+    choices.forEach(function(item){
+      var b=document.createElement('button');b.type='button';b.className='ctree-choice'+(slot&&slot.id===item.id?' on':'');
+      if(christmasTreePickerTab==='char'){var cv=document.createElement('canvas');cv.width=70;cv.height=64;drawChar(cv.getContext('2d'),15,16,40,34,item,'smile',0);b.appendChild(cv);}
+      else if(christmasTreePickerTab==='pet'){b.innerHTML=petSvg(item.id,42);}
+      else {b.innerHTML='<span class="ctree-item-icon">'+(item.s==='hat'?'🎩':item.s==='face'?'✨':'🎁')+'</span>';}
+      var nm=document.createElement('span');nm.textContent=item.n;b.appendChild(nm);
+      b.onclick=function(){
+        if(christmasTreePickerTab==='item')slots[christmasTreeActiveSlot]={type:'item',id:item.id};
+        else slots[christmasTreeActiveSlot]={type:christmasTreePickerTab,id:item.id,accessories:{}};
+        P.christmasTree=slots;saveChristmasTree();renderChristmasTreeEditor();
+      };options.appendChild(b);
+    });
+    picker.querySelector('.ctree-remove').onclick=function(){slots[christmasTreeActiveSlot]=null;P.christmasTree=slots;saveChristmasTree();renderChristmasTreeEditor();};
+    if(slot&&slot.type==='char'){
+      var acc=picker.querySelector('.ctree-accessories'),eq=slot.accessories||{};
+      acc.innerHTML='<b>캐릭터 꾸미기</b><div class="ctree-acc-groups"></div>';
+      var groups=acc.querySelector('.ctree-acc-groups');
+      [['hat','모자'],['face','얼굴'],['neck','목']].forEach(function(pair){
+        var wrap=document.createElement('div');wrap.className='ctree-acc-row';var label=document.createElement('span');label.textContent=pair[1];wrap.appendChild(label);
+        var none=document.createElement('button');none.type='button';none.textContent='없음';none.className=!eq[pair[0]]?'on':'';none.onclick=function(){eq[pair[0]]='';slot.accessories=eq;saveChristmasTree();renderChristmasTreeEditor();};wrap.appendChild(none);
+        christmasOwnedItems(pair[0]).forEach(function(it){var b=document.createElement('button');b.type='button';b.textContent=it.n;b.className=eq[pair[0]]===it.v?'on':'';b.onclick=function(){eq[pair[0]]=it.v;slot.accessories=eq;saveChristmasTree();renderChristmasTreeEditor();};wrap.appendChild(b);});
+        groups.appendChild(wrap);
+      });
+    }
+    host.appendChild(picker);
+  }
+
   function renderShop() {
     var ov = document.getElementById('shopOv'); if (!ov || ov.hidden) return;
     grantChristmasThemeIfEligible();
