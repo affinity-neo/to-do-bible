@@ -3766,7 +3766,6 @@ var VIDEOS = {
     else if (shopTab === 'theme') list = THEMES.slice().sort(function (a, b) { var rank = { winter: 0, auto: 1, light: 2, dark: 3 }; var ar = Object.prototype.hasOwnProperty.call(rank, a.t) ? rank[a.t] : 10; var br = Object.prototype.hasOwnProperty.call(rank, b.t) ? rank[b.t] : 10; return ar - br || (a.p - b.p); }); else if (shopTab === 'font') list = FONTS;
     else if (shopTab === 'pet') list = [{id:'',kind:'',n:'없음',p:0}].concat(PETS);
     else list = [{ id: '', v: '', n: '없음', p: 0 }].concat(ITEMS.filter(function (i) { return i.s === shopTab; }));
-    // 입문 할인은 종료. 상품별 정상가를 그대로 사용합니다.
     list.forEach(function (it) {
       var winterReward = shopTab === 'theme' && it.t === 'winter';
       var owned = winterReward ? P.own.indexOf('t_winter') >= 0 : (it.p === 0 || P.own.indexOf(it.id) >= 0), rk = rarity(it, cur);
