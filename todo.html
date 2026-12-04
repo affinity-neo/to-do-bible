@@ -65,6 +65,22 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 @keyframes todoBuddyWalk{0%,100%{transform:translate(0,0)}18%{transform:translate(-9px,-4px)}36%{transform:translate(-16px,0)}55%{transform:translate(-8px,-5px)}72%{transform:translate(3px,0)}}
 @keyframes todoPetHop{0%,100%{transform:translate(0,0) rotate(4deg)}30%{transform:translate(5px,-12px) rotate(9deg)}60%{transform:translate(-3px,-4px) rotate(-5deg)}}
 @media(min-width:761px){#todoWalkabout{right:32px;bottom:24px;width:164px;height:164px}#todoWalkabout .buddy-char{width:132px;height:132px}#todoWalkabout .buddy-pet{width:94px;height:102px}#todoWalkabout .buddy-pet svg{width:94px!important;height:102px!important}}
+
+/* Final contrast fix for Snowy Midnight; keep every Todo label readable. */
+:root[data-theme="snowmidnight"]{--bg:#111a35!important;--fg:#edf3ff!important;--mu:#c0cce0!important;--pill:#253a59!important;--line:#465a7e!important;--card:#1c2a49!important;--acc:#9fc5f4!important;--accfg:#172640!important;color-scheme:dark}
+:root[data-theme="snowmidnight"] body{background:#10182f!important;color:#edf3ff!important;background-image:radial-gradient(ellipse at 50% 0%,#34466f 0%,transparent 58%),linear-gradient(180deg,#111a35 0%,#182544 58%,#253650 100%)!important;background-attachment:fixed}
+:root[data-theme="snowmidnight"] #app .w{background:linear-gradient(180deg,#182544f5,#1b2b43f2)!important;color:#edf3ff!important;border-left:1px solid #ffffff25;border-right:1px solid #ffffff25;box-shadow:0 0 50px #07101f66;min-height:calc(100vh - 68px)}
+:root[data-theme="snowmidnight"] #app .w *{color:#edf3ff!important}
+:root[data-theme="snowmidnight"] #app .w .mu,:root[data-theme="snowmidnight"] #app .w .sub,:root[data-theme="snowmidnight"] #app .w .rsmall{color:#c0cce0!important}
+:root[data-theme="snowmidnight"] #app .w .btn{background:#9fc5f4!important;color:#172640!important}
+:root[data-theme="snowmidnight"] #app .w input,:root[data-theme="snowmidnight"] #app .w textarea,:root[data-theme="snowmidnight"] #app .w select{background:#253a59!important;color:#fff!important;border:1px solid #52698b}
+:root[data-theme="snowmidnight"] #app .w input::placeholder,:root[data-theme="snowmidnight"] #app .w textarea::placeholder{color:#b6c4df!important;opacity:1}
+:root[data-theme="snowmidnight"] .nav{background:rgba(24,37,64,.97)!important;border-top:1px solid #465a7e}
+:root[data-theme="snowmidnight"] .nav button{color:#c0cce0!important}
+:root[data-theme="snowmidnight"] .nav button.on{color:#fff!important}
+.av.l.has-buddy .av-pet{right:4px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:60px!important;height:64px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
+.av.l.has-buddy .av-pet svg{width:60px!important;height:64px!important;max-width:none!important;max-height:none!important;object-fit:contain!important;background:transparent!important}
+@media(max-width:430px){.av.l.has-buddy .av-pet{width:54px!important;height:58px!important}.av.l.has-buddy .av-pet svg{width:54px!important;height:58px!important}}
 </style><style id="seasonal-todo-themes">
 /* 말씀 화면과 같은 겨울 테마 변수 및 눈 레이어 */
 :root[data-theme="winter"]{--bg:#eaf5ff;--fg:#29415a;--mu:#7695af;--pill:#f5fbff;--line:#d0e5f5;--card:#fafdff;--acc:#4d91c9;--accfg:#fff;color-scheme:light}
