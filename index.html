@@ -702,6 +702,37 @@ main{position:relative;z-index:1}
 }
 @media(prefers-reduced-motion:reduce){:root[data-theme="snowmidnight"] body::before{animation:none!important}}
 </style>
+
+<style id="snowmidnight-layout-repair">
+/* 트리는 겨울왕국 테마에서 화면에 고정하고, 페이지 끝에 불필요한 높이를 만들지 않습니다. */
+:root[data-theme="snowmidnight"] #snowmidnightTreePage{
+  display:block!important;position:fixed!important;
+  left:max(8px,calc((100vw - 640px)/2 - 17px))!important;
+  bottom:18px!important;width:340px!important;height:455px!important;
+  margin:0!important;z-index:35!important;pointer-events:none!important;
+}
+:root[data-theme="snowmidnight"] #snowmidnightTreePage[hidden]{display:none!important}
+#snowmidnightTreeTrigger{display:block!important;width:100%!important;height:100%!important;pointer-events:auto!important}
+/* 트리 아래쪽의 둥근 눈 언덕은 제거하고 고정된 하단 눈 바닥만 유지합니다. */
+#snowmidnightTreePage .ctree-ground{display:none!important}
+:root[data-theme="snowmidnight"] body::after{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  height:74px!important;z-index:0!important;border-radius:0!important;
+  background:linear-gradient(to bottom,transparent 0%,#fafdff 12%,#fafdff 100%)!important;
+  filter:none!important;pointer-events:none!important;
+}
+/* 말씀 재생 컨트롤 뒤의 남색 패널을 투명하게 처리합니다. */
+:root[data-theme="snowmidnight"] .player,
+:root[data-theme="snowmidnight"] .player .row{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+@media(max-width:760px){
+  :root[data-theme="snowmidnight"] #snowmidnightTreePage{
+    left:8px!important;bottom:12px!important;width:250px!important;height:342px!important;
+  }
+}
+</style>
 </head>
 <body>
 <main>
@@ -2905,7 +2936,18 @@ var VIDEOS = {
     if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
     r.style.setProperty('--ff', F.ff); r.style.setProperty('--ui', F.ui);
     var treePage = document.getElementById('snowmidnightTreePage');
-    if (treePage) { treePage.hidden = t !== 'snowmidnight'; if (treePage.hidden) { var tm=document.getElementById('snowmidnightTreeModal'); if(tm)tm.hidden=true; document.body.style.overflow=''; } else if (typeof renderChristmasTreeEditor === 'function') renderChristmasTreeEditor(); }
+    if (treePage) {
+      treePage.hidden = t !== 'snowmidnight';
+      if (treePage.hidden) {
+        var tm = document.getElementById('snowmidnightTreeModal');
+        if (tm) tm.hidden = true;
+        document.body.style.overflow = '';
+      } else {
+        // 테마를 적용할 때마다 트리 장면도 그려 초기 접속 시 빈 트리로 남지 않게 합니다.
+        if (typeof renderChristmasTreeBadge === 'function') renderChristmasTreeBadge();
+        if (typeof renderChristmasTreeEditor === 'function') renderChristmasTreeEditor();
+      }
+    }
     try { localStorage.setItem('affinity-season-theme', t); } catch (ignore) {}
   }
   function chById(id) { if (typeof id === 'number') id = 'c' + id; for (var i = 0; i < CHARS.length; i++) if (CHARS[i].id === id) return CHARS[i]; return CHARS[0]; }
@@ -4038,7 +4080,7 @@ var VIDEOS = {
   function renderChristmasTreeBadge() {
     var trigger=document.getElementById('snowmidnightTreeTrigger');if(!trigger||!P)return;
     var slots=christmasTreeSlots();
-    trigger.innerHTML='<div class="ctree-decor-sky"><div class="ctree-pine"><i></i><i></i><i></i><i></i></div><span class="ctree-top-star">★</span><span class="ctree-tree-lights"></span><span class="ctree-ground"></span></div>';
+    trigger.innerHTML='<div class="ctree-decor-sky"><div class="ctree-pine"><i></i><i></i><i></i><i></i></div><span class="ctree-top-star">★</span><span class="ctree-tree-lights"></span></div>';
     var sky=trigger.querySelector('.ctree-decor-sky');
     CHRISTMAS_TREE_POS.forEach(function(pos,i){
       var btn=document.createElement('button');btn.type='button';btn.className='ctree-ornament-hit'+(slots[i]?' filled':' empty');
