@@ -624,91 +624,79 @@ main{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){:root[data-theme="snowmidnight"] body::before{animation:none}}
 </style>
 </style>
-<style id="snowmidnight-light-tree-overrides">
-:root[data-theme="snowmidnight"]{--bg:#f4f3eb;--fg:#394b5b;--muted:#748695;--accent:#668e7e;--line:#d8dfd8;--hl:#e5ece5;--card:#fffdf7}
-:root[data-theme="snowmidnight"] body{background:#547b94!important;color:#394b5b!important;background-image:linear-gradient(180deg,#638ba2 0%,#7b9eb0 62%,#d8e2dc 100%)!important;background-attachment:fixed}
-:root[data-theme="snowmidnight"] body::before{inset:0;opacity:.26;background-image:radial-gradient(2px 2px at 8% 12%,#fff 98%,transparent),radial-gradient(2px 2px at 32% 28%,#fff 98%,transparent),radial-gradient(2px 2px at 58% 8%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 34%,#fff 98%,transparent),radial-gradient(2px 2px at 21% 66%,#fff 98%,transparent),radial-gradient(2px 2px at 72% 74%,#fff 98%,transparent);background-size:310px 350px;animation:snowmidnightDrift 22s linear infinite;filter:none}
-:root[data-theme="snowmidnight"] body::after{left:-5vw;right:-5vw;bottom:-8px;height:48px;z-index:0;background:radial-gradient(140px 20px at 10% 100%,#f8f5eb 98%,transparent 100%),radial-gradient(180px 23px at 36% 100%,#f4f2e9 98%,transparent 100%),radial-gradient(160px 21px at 69% 100%,#faf8ef 98%,transparent 100%),radial-gradient(160px 22px at 94% 100%,#f3f2e9 98%,transparent 100%);filter:none}
-:root[data-theme="snowmidnight"] main{background:linear-gradient(180deg,#f8f7efed,#f3f2e9ed)!important;color:#394b5b!important;border-left:1px solid #ffffff88;border-right:1px solid #ffffff88;box-shadow:0 0 52px #2c4c5e33}
-:root[data-theme="snowmidnight"] h1,:root[data-theme="snowmidnight"] .date{color:#394f61!important}
-:root[data-theme="snowmidnight"] .player{background:#f4f3eb!important;color:#394b5b!important;border-color:#d8dfd8}
-:root[data-theme="snowmidnight"] .row button{color:#42596a;border-color:#b9c8ca}
-:root[data-theme="snowmidnight"] #play{background:#668e7e;color:#fff}
-:root[data-theme="snowmidnight"] .speed button{color:#42596a;border-color:#b9c8ca}
-:root[data-theme="snowmidnight"] .speed button.on{background:#668e7e;color:#fff}
-:root[data-theme="snowmidnight"] .verse{color:#394b5b!important}
-:root[data-theme="snowmidnight"] .verse sup{color:#668e7e}
-:root[data-theme="snowmidnight"] .verse.on{background:#e4ebe3}
-:root[data-theme="snowmidnight"] .chnav{border-color:#c7d2d0}
-:root[data-theme="snowmidnight"] .chnav a{color:#405667;border-color:#b9c8ca}
-:root[data-theme="snowmidnight"] .chnav #chToday{background:#668e7e;color:#fff}
-:root[data-theme="snowmidnight"] .shopbtn{background:#edf1e9;color:#476b5e;border-color:#cdd9cf}
-@keyframes snowmidnightDrift{from{transform:translateY(-2vh)}to{transform:translateY(8vh)}}
-#snowmidnightTreePage{position:fixed;left:14px;bottom:14px;z-index:35;width:auto;height:auto;pointer-events:none}
+
+<style id="snowmidnight-vivid-tree-overrides">
+:root[data-theme="snowmidnight"]{--bg:#111a35;--fg:#edf3ff;--muted:#b6c4df;--accent:#9fc5f4;--line:#465a7e;--hl:#2c4166;--card:#1c2a49;color-scheme:dark}
+:root[data-theme="snowmidnight"] body{background:#10182f!important;color:#edf3ff!important;background-image:radial-gradient(ellipse at 50% 0%,#34466f 0%,transparent 58%),linear-gradient(180deg,#111a35 0%,#182544 58%,#253650 100%)!important;background-attachment:fixed}
+:root[data-theme="snowmidnight"] body::before{inset:-10vh -4vw 0;opacity:.58;background-image:radial-gradient(2px 2px at 5% 8%,#fff 98%,transparent),radial-gradient(2px 2px at 24% 35%,#fff 98%,transparent),radial-gradient(2px 2px at 42% 16%,#fff 98%,transparent),radial-gradient(2px 2px at 64% 52%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 24%,#fff 98%,transparent);background-size:260px 310px;animation:snowmidnightDrift 18s linear infinite;filter:none}
+:root[data-theme="snowmidnight"] body::after{left:-5vw;right:-5vw;bottom:-8px;height:52px;z-index:0;background:radial-gradient(130px 22px at 8% 100%,#f1f5fc 98%,transparent 100%),radial-gradient(160px 25px at 32% 100%,#f7f9fd 98%,transparent 100%),radial-gradient(130px 23px at 65% 100%,#eef4fa 98%,transparent 100%),radial-gradient(160px 26px at 94% 100%,#f7f9fd 98%,transparent 100%);filter:none}
+:root[data-theme="snowmidnight"] main{background:linear-gradient(180deg,#182544ed,#1b2b43eb)!important;color:#edf3ff!important;border-left:1px solid #ffffff20;border-right:1px solid #ffffff20;box-shadow:0 0 50px #07101f66}
+:root[data-theme="snowmidnight"] h1,:root[data-theme="snowmidnight"] .date{color:#e5efff!important}
+:root[data-theme="snowmidnight"] .player{background:#172440!important;color:#edf3ff!important;border-color:#506486}
+:root[data-theme="snowmidnight"] .row button{color:#edf3ff;border-color:#7186a5}
+:root[data-theme="snowmidnight"] #play{background:#c4d9f5;color:#172640}
+:root[data-theme="snowmidnight"] .speed button{color:#edf3ff;border-color:#607797}
+:root[data-theme="snowmidnight"] .speed button.on{background:#c4d9f5;color:#172640}
+:root[data-theme="snowmidnight"] .verse{color:#f3f6fd!important}
+:root[data-theme="snowmidnight"] .verse sup{color:#d8e6fb}
+:root[data-theme="snowmidnight"] .verse.on{background:#314968}
+:root[data-theme="snowmidnight"] .chnav{border-color:#526783}
+:root[data-theme="snowmidnight"] .chnav a{color:#f3f6fd;border-color:#7186a5}
+:root[data-theme="snowmidnight"] .chnav #chToday{background:#c4d9f5;color:#172640}
+:root[data-theme="snowmidnight"] .shopbtn{background:#223653;color:#f1f6ff;border-color:#5d7597}
+@keyframes snowmidnightDrift{from{transform:translateY(-2vh)}to{transform:translateY(9vh)}}
+#snowmidnightTreePage{position:fixed;left:14px;bottom:18px;z-index:35;width:164px;height:212px;pointer-events:none}
 #snowmidnightTreePage[hidden]{display:none}
-#snowmidnightTreeTrigger{pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:76px;height:88px;padding:5px;border:1px solid #d7dfd7;border-radius:20px;background:#fbf8efed;box-shadow:0 4px 14px #344d5b22;cursor:pointer;color:#516e62;font:800 8px/1 'Noto Sans KR',sans-serif;letter-spacing:1px}
-#snowmidnightTreeTrigger .mini-tree{font-size:47px;line-height:1.1;filter:drop-shadow(0 2px 1px #0002)}
-#snowmidnightTreeTrigger{width:92px;height:112px;gap:2px;padding:5px 4px}
-#snowmidnightTreeTrigger .mini-tree-stage{position:relative;display:block;width:78px;height:88px;overflow:hidden;border-radius:13px;background:linear-gradient(180deg,#6b91a6,#a7bfbd 80%,#f0eee2)}
-#snowmidnightTreeTrigger .mini-tree-pine{position:absolute;left:13px;top:12px;width:52px;height:72px;background:linear-gradient(100deg,#517b62,#9db897 50%,#5d8569);clip-path:polygon(50% 0,100% 100%,0 100%)}
-#snowmidnightTreeTrigger .mini-tree-star{position:absolute;z-index:2;left:34px;top:5px;font-size:15px;color:#f5d77f;line-height:1}
-#snowmidnightTreeTrigger .mini-tree-decorations{position:absolute;inset:0;z-index:3}
-#snowmidnightTreeTrigger .mini-tree-decoration{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:20px;height:20px;overflow:visible}
-#snowmidnightTreeTrigger .mini-tree-decoration canvas{width:22px;height:20px;object-fit:contain}
-#snowmidnightTreeTrigger .mini-tree-decoration svg{width:20px!important;height:21px!important;object-fit:contain}
-#snowmidnightTreeTrigger .mini-tree-label{font-size:8px;letter-spacing:1px;color:#516e62}
-@media(max-width:430px){#snowmidnightTreePage{left:8px;bottom:12px}#snowmidnightTreeTrigger{width:78px;height:98px}#snowmidnightTreeTrigger .mini-tree-stage{width:68px;height:76px}#snowmidnightTreeTrigger .mini-tree-pine{left:11px;top:10px;width:46px;height:62px}#snowmidnightTreeTrigger .mini-tree-star{left:29px;top:3px}}
+#snowmidnightTreeTrigger{position:relative;width:100%;height:100%;pointer-events:none}
+.ctree-decor-sky{position:absolute;inset:0;pointer-events:none}
+.ctree-pine{position:absolute;left:10%;top:13%;width:80%;height:78%;filter:drop-shadow(0 5px 3px #08152866)}
+.ctree-pine:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08713b 0%,#11a84b 38%,#20c568 52%,#08783f 100%);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ctree-pine i{position:absolute;left:50%;transform:translateX(-50%);height:29%;background:linear-gradient(90deg,#08713b,#14ad4e 48%,#08783f);clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:2px solid #39d879}
+.ctree-pine i:nth-child(1){top:12%;width:52%}.ctree-pine i:nth-child(2){top:31%;width:72%}.ctree-pine i:nth-child(3){top:51%;width:88%}.ctree-pine i:nth-child(4){top:70%;width:100%}
+.ctree-top-star{position:absolute;z-index:3;left:calc(50% - 9px);top:3%;font-size:23px;line-height:1;color:#ffd84e;text-shadow:0 0 5px #fff0a7}
+.ctree-tree-lights{position:absolute;z-index:2;left:23%;top:43%;width:54%;height:21%;border-top:2px solid #ffcf45;border-radius:50%;transform:rotate(3deg);filter:drop-shadow(0 0 3px #ffe36f)}
+.ctree-tree-lights:after{content:"";position:absolute;left:-8%;top:30px;width:116%;height:48px;border-top:2px solid #ffcf45;border-radius:50%;background:radial-gradient(circle at 8% 14%,#ffef8a 0 2px,transparent 3px),radial-gradient(circle at 31% 33%,#ff5c62 0 3px,transparent 4px),radial-gradient(circle at 56% 38%,#77e6f0 0 3px,transparent 4px),radial-gradient(circle at 82% 27%,#ffe47c 0 3px,transparent 4px)}
+.ctree-ground{position:absolute;left:0;right:0;bottom:2%;height:8%;background:radial-gradient(ellipse at center,#f6f8fa 0 45%,transparent 72%);z-index:1}
+.ctree-ornament-hit{position:absolute;z-index:5;transform:translate(-50%,-50%);width:auto;min-width:29px;height:auto;min-height:38px;max-width:66px;padding:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:grid;place-items:center;pointer-events:auto;cursor:pointer;overflow:visible}
+.ctree-ornament-hit canvas{display:block;width:58px;height:58px;object-fit:contain;object-position:center;filter:drop-shadow(0 2px 1px #07152855)}
+.ctree-ornament-hit svg{display:block;width:54px!important;height:58px!important;object-fit:contain;overflow:visible;filter:drop-shadow(0 2px 1px #07152855)}
+.ctree-ornament-hit:hover{transform:translate(-50%,-50%) scale(1.08)}
+.ctree-add-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px dashed #fff1a7;color:#fff7cb;background:#078944aa;font:700 15px/1 'Noto Sans KR',sans-serif;box-shadow:0 1px 4px #07152855}
 #snowmidnightTreeModal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;pointer-events:auto}
 #snowmidnightTreeModal[hidden]{display:none}
-.ctree-modal-backdrop{position:absolute;inset:0;background:#263d4d70;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-.ctree-modal-panel{position:relative;z-index:1;width:min(540px,100%);max-height:min(92vh,850px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #dce2d9;border-radius:24px;background:#faf8f0;box-shadow:0 22px 65px #1c334655}
-.ctree-modal-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:#edf1e9;border-bottom:1px solid #dce2d9;color:#405b50}
-.ctree-modal-head div{display:grid;gap:3px}.ctree-modal-head strong{font-size:16px}.ctree-modal-head small{font-size:11px;color:#7b8a84}
-.ctree-modal-head button{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #dce2d9;color:#53685e;font-size:23px;line-height:1}
-#christmasTreeEditor{overflow:auto;overscroll-behavior:contain;padding:14px;background:#faf8f0}
-.ctree-intro{display:grid;gap:4px;margin-bottom:10px}.ctree-intro strong{font-size:15px;color:#425d50}.ctree-intro span{font-size:11px;line-height:1.5;color:#7e8e84}
-.ctree-stage{position:relative;width:100%;max-width:390px;margin:0 auto;aspect-ratio:4/5;overflow:hidden;border:1px solid #b9ccd0;border-radius:17px;background:linear-gradient(180deg,#678da4 0%,#83a5b4 70%,#dce5dc 100%);isolation:isolate;box-shadow:0 4px 14px #324f5b22}
-.ctree-stage:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(2px 2px at 9% 12%,#fff 98%,transparent),radial-gradient(2px 2px at 26% 28%,#fff 98%,transparent),radial-gradient(2px 2px at 44% 9%,#fff 98%,transparent),radial-gradient(2px 2px at 70% 17%,#fff 98%,transparent),radial-gradient(2px 2px at 90% 38%,#fff 98%,transparent),radial-gradient(2px 2px at 13% 65%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 70%,#fff 98%,transparent);background-size:150px 190px;opacity:.65}
-.ctree-title{position:absolute;top:4%;left:0;right:0;text-align:center;font:900 9px/1.2 'Noto Sans KR',sans-serif;letter-spacing:2px;color:#f9f5e9;text-shadow:0 1px 3px #36556a66}
-.ctree-star{position:absolute;top:11%;left:calc(50% - 12px);font-size:27px;color:#f5d77f;text-shadow:0 1px 3px #845f3555}
-.ctree-tree-shape{position:absolute;left:13%;top:19%;width:74%;height:69%;filter:drop-shadow(0 7px 4px #31483a44)}
-.ctree-tree-shape:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#527d67,#9cb99a 48%,#5c896f);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.ctree-tree-shape i{position:absolute;left:50%;transform:translateX(-50%);height:32%;background:linear-gradient(100deg,#527b64,#a4c09e 48%,#59846b);clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:2px solid #c0d0a9}
-.ctree-tree-shape i:nth-child(1){top:8%;width:54%}.ctree-tree-shape i:nth-child(2){top:27%;width:72%}.ctree-tree-shape i:nth-child(3){top:48%;width:88%}.ctree-tree-shape i:nth-child(4){top:68%;width:100%}
-.ctree-trunk{position:absolute;left:45%;top:84%;width:10%;height:8%;background:#97704e;border-radius:2px}
-.ctree-ground{position:absolute;bottom:0;left:0;right:0;height:8%;background:linear-gradient(#faf8ef,#e7e5d8);border-radius:50% 50% 0 0}
-.ctree-stage .ctree-sky-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 22% 33%,#fff5df 98%,transparent),radial-gradient(2px 2px at 78% 48%,#fff5df 98%,transparent);opacity:.75}
-.ctree-slot{width:50px;height:50px;border:2px solid #f6e5b6;background:#fffaf0ed;box-shadow:0 2px 7px #37534444}
-.ctree-slot.selected{outline:3px solid #fffaf0;box-shadow:0 0 0 5px #e3c97977,0 3px 10px #37534444}
-.ctree-slot canvas{width:45px;height:43px;object-fit:contain}.ctree-slot svg{width:44px!important;height:45px!important;object-fit:contain}
-.ctree-garland,.ctree-garland:after{display:none!important}
-.ctree-picker{margin:13px auto 0;max-width:390px;padding:13px;border:1px solid #dce2d9;border-radius:16px;background:#f1f3eb;color:#43584f}
-.ctree-picker-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#425d50;margin-bottom:9px}
-.ctree-remove{border:1px solid #d4ded7;border-radius:9px;background:#fff;color:#63766a;padding:6px 10px;font-size:10px}
-.ctree-tabs{display:flex;gap:6px;margin-bottom:10px}.ctree-tabs button{flex:1;padding:8px 4px;border:1px solid #d5dfd7;border-radius:9px;background:#fff;color:#64766a;font-size:10px}.ctree-tabs button.on{background:#668e7e;color:#fff;border-color:#668e7e;font-weight:800}
-.ctree-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.ctree-choice{min-width:0;min-height:85px;padding:6px 3px;border:1px solid #d8e1d9;border-radius:11px;background:#fffdf7;color:#4b6055;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;line-height:1.25}
-.ctree-choice canvas{width:48px;height:45px;object-fit:contain}.ctree-choice svg{width:45px!important;height:45px!important}
-.ctree-choice span{max-width:100%;overflow-wrap:anywhere}.ctree-choice small{font-size:8px;color:#668e7e}
-.ctree-choice.on{border:2px solid #7fa58e;background:#edf4eb}
-.ctree-choice.locked{background:#f1f2ed;border-style:dashed;color:#829087}
-.ctree-choice.locked small{color:#a06f44;font-weight:800}
-.ctree-accessories{margin-top:12px;padding-top:10px;border-top:1px solid #d5dfd7;color:#425d50;font-size:11px}
-.ctree-acc-groups{display:grid;gap:8px;margin-top:7px}
-.ctree-acc-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.ctree-acc-row>span{width:34px;color:#718278;font-size:10px}
-.ctree-acc-row button{padding:5px 7px;border:1px solid #d6dfd8;border-radius:8px;background:#fff;color:#607269;font-size:9px}
-.ctree-acc-row button.on{background:#668e7e;color:#fff;border-color:#668e7e}
-.ctree-acc-row button.locked{border-style:dashed;color:#a06f44;background:#f5eee4}
-.ctree-shop-hint{margin-top:12px;padding:11px 12px;border-radius:12px;background:#e9eee6;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#68796e;font-size:10px;line-height:1.4}
-.ctree-shop-hint button{flex:none;border-radius:9px;padding:8px 11px;background:#668e7e;color:#fff;font-size:10px;font-weight:800}
-@media(max-width:430px){#snowmidnightTreePage{left:8px;bottom:12px}#snowmidnightTreeTrigger{width:78px;height:98px;border-radius:16px}#snowmidnightTreeTrigger .mini-tree-stage{width:68px;height:76px}.ctree-slot{width:43px;height:43px}.ctree-slot canvas{width:38px;height:36px}.ctree-slot svg{width:38px!important;height:39px!important}.ctree-options{grid-template-columns:repeat(3,minmax(0,1fr))}.ctree-modal-panel{max-height:94vh}.ctree-modal-head{padding:12px 14px}}
+.ctree-modal-backdrop{position:absolute;inset:0;background:#10192e99;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.ctree-modal-panel{position:relative;z-index:1;width:min(540px,100%);max-height:min(92vh,850px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #536a89;border-radius:22px;background:#172744;box-shadow:0 22px 65px #07101f88}
+.ctree-modal-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:#203653;border-bottom:1px solid #536a89;color:#f4f7fc}
+.ctree-modal-head div{display:grid;gap:3px}.ctree-modal-head strong{font-size:16px}.ctree-modal-head small{font-size:11px;color:#c1cde0}
+.ctree-modal-head button{width:34px;height:34px;border-radius:50%;background:#2d4668;border:1px solid #687d9d;color:#f4f7fc;font-size:23px;line-height:1}
+#christmasTreeEditor{overflow:auto;overscroll-behavior:contain;padding:15px;background:#172744;color:#edf3ff}
+.ctree-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f4f7fc;margin-bottom:12px}
+.ctree-picker-head div{display:grid;gap:4px}.ctree-picker-head small{font-size:11px;color:#c2cde0}
+.ctree-remove{border:1px solid #667c9d;border-radius:9px;background:#293f5f;color:#eaf2ff;padding:7px 11px;font-size:10px}
+.ctree-tabs{display:flex;gap:7px;margin-bottom:12px}.ctree-tabs button{flex:1;padding:9px 4px;border:1px solid #526a8c;border-radius:10px;background:#223956;color:#dbe6f6;font-size:11px}.ctree-tabs button.on{background:#c4d9f5;color:#172640;border-color:#c4d9f5;font-weight:900}
+.ctree-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.ctree-choice{min-width:0;min-height:112px;padding:8px 4px;border:1px solid #526a8c;border-radius:13px;background:#213754;color:#edf3ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;line-height:1.25}
+.ctree-choice canvas{width:68px;height:68px;object-fit:contain}.ctree-choice svg{width:62px!important;height:66px!important;object-fit:contain}
+.ctree-choice span{max-width:100%;overflow-wrap:anywhere}.ctree-choice small{font-size:9px;color:#c3d3e9}
+.ctree-choice.on{border:2px solid #f3d978;background:#2d4668}
+.ctree-choice.locked{background:#1d2e48;border-style:dashed;color:#c0ccdd}
+.ctree-choice.locked small{color:#f3d27f;font-weight:800}
+.ctree-accessories{margin-top:14px;padding-top:12px;border-top:1px solid #526a8c;color:#f4f7fc;font-size:12px}
+.ctree-acc-groups{display:grid;gap:9px;margin-top:8px}
+.ctree-acc-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ctree-acc-row>span{width:34px;color:#c1cde0;font-size:10px}
+.ctree-acc-row button{padding:6px 8px;border:1px solid #536a89;border-radius:8px;background:#223956;color:#eaf2ff;font-size:9px}
+.ctree-acc-row button.on{background:#c4d9f5;color:#172640;border-color:#c4d9f5}
+.ctree-acc-row button.locked{border-style:dashed;color:#ffd987;background:#1d2e48}
+.ctree-shop-hint{margin-top:14px;padding:12px;border-radius:12px;background:#223956;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#d4e1f1;font-size:10px;line-height:1.4}
+.ctree-shop-hint button{flex:none;border-radius:9px;padding:8px 12px;background:#c4d9f5;color:#172640;font-size:10px;font-weight:900}
+@media(max-width:430px){#snowmidnightTreePage{left:4px;bottom:12px;width:112px;height:152px}.ctree-pine{left:9%;width:82%;height:78%}.ctree-ornament-hit{max-width:44px}.ctree-ornament-hit canvas{width:42px;height:46px}.ctree-ornament-hit svg{width:42px!important;height:46px!important}.ctree-options{grid-template-columns:repeat(3,minmax(0,1fr))}.ctree-modal-panel{max-height:94vh}.ctree-modal-head{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){:root[data-theme="snowmidnight"] body::before{animation:none}}
 </style>
 </head>
 <body>
 <main>
   <header><div class="date" id="date"></div><h1 id="title"></h1><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button id="unifiedTodoOpen" type="button" aria-controls="unifiedTodoPanel" aria-expanded="false" style="display:inline-block;padding:9px 14px;border:0;border-radius:999px;background:var(--hl);color:var(--fg);font:600 .85rem var(--ui);cursor:pointer">To do 쓰러 가기</button></div></header>
-  <button id="christmasLaunchBanner" type="button" aria-label="크리스마스 트리 모자 할인 및 루돌푸 신규 반려동물 보기"><span class="christmas-banner-copy"><strong>🎄 크리스마스 트리 모자 시즌 할인!</strong><b>루돌푸 반려동물 신규 출시 🦌</b><em>12월 24일까지 · 100 일반 코인 <s>400</s></em><span class="christmas-banner-gift">🦌 루돌푸 14 완료 코인 · 두 아이템 모두 구매 시 테마 무료</span></span><span class="christmas-banner-samples"><span class="christmas-sample"><canvas id="christmasKoala" width="200" height="192"></canvas><small>코알라</small></span><span class="christmas-sample"><canvas id="christmasJesus" width="200" height="192"></canvas><small>예수님</small></span><span class="christmas-sample"><span id="christmasRudolph" class="christmas-pet-sample"></span><small>루돌푸</small></span></span></button>
+  <button id="christmasLaunchBanner" type="button" aria-label="크리스마스 트리 모자 출시와 시즌 혜택"><span class="christmas-banner-copy"><strong>🎄 크리스마스 트리 모자 출시</strong><em>75% 할인 · 12월 24일까지</em><b>🦌 루돌푸 반려동물 출시</b><span class="christmas-banner-gift">트리 모자 + 루돌푸 구매 시 크리스마스 테마 증정</span></span><span class="christmas-banner-samples"><span class="christmas-sample"><canvas id="christmasKoala" width="200" height="192"></canvas><small>코알라</small></span><span class="christmas-sample"><canvas id="christmasJesus" width="200" height="192"></canvas><small>예수님</small></span><span class="christmas-sample"><span id="christmasRudolph" class="christmas-pet-sample"></span><small>루돌푸</small></span></span></button>
 
 
   <div class="player">
@@ -740,7 +728,7 @@ main{position:relative;z-index:1}
 </main>
 
 <section id="snowmidnightTreePage" hidden aria-label="나만의 크리스마스 트리">
-  <button id="snowmidnightTreeTrigger" type="button" aria-label="크리스마스 트리 꾸미기 열기"><span class="mini-tree">🎄</span><span>MY TREE</span></button>
+  <div id="snowmidnightTreeTrigger" aria-label="나만의 크리스마스 트리"></div>
   <div id="snowmidnightTreeModal" hidden>
     <div class="ctree-modal-backdrop" id="snowmidnightTreeBackdrop"></div>
     <div class="ctree-modal-panel" role="dialog" aria-modal="true" aria-label="나만의 크리스마스 트리 꾸미기">
@@ -3997,6 +3985,7 @@ var VIDEOS = {
   function saveChristmasTree() {
     saveLocal();
     if (db && user) cloud({christmasTree:P.christmasTree});
+    renderChristmasTreeBadge();
   }
   function christmasTreeItemPreview(item) {
     var eq={hat:'',face:'',neck:''}; eq[item.s]=item.v;
@@ -4038,75 +4027,69 @@ var VIDEOS = {
   function renderChristmasTreeBadge() {
     var trigger=document.getElementById('snowmidnightTreeTrigger');if(!trigger||!P)return;
     var slots=christmasTreeSlots();
-    trigger.innerHTML='<span class="mini-tree-stage"><i class="mini-tree-pine"></i><i class="mini-tree-star">★</i><span class="mini-tree-decorations"></span></span><span class="mini-tree-label">MY TREE</span>';
-    var deco=trigger.querySelector('.mini-tree-decorations');
+    trigger.innerHTML='<div class="ctree-decor-sky"><div class="ctree-pine"><i></i><i></i><i></i><i></i></div><span class="ctree-top-star">★</span><span class="ctree-tree-lights"></span><span class="ctree-ground"></span></div>';
+    var sky=trigger.querySelector('.ctree-decor-sky');
     CHRISTMAS_TREE_POS.forEach(function(pos,i){
-      var slot=slots[i];if(!slot)return;
-      var item=document.createElement('span');item.className='mini-tree-decoration';item.style.left=pos.x+'%';item.style.top=pos.y+'%';
-      var preview=christmasSlotPreview(slot);if(typeof preview==='string')item.innerHTML=preview;else item.appendChild(preview);
-      deco.appendChild(item);
+      var btn=document.createElement('button');btn.type='button';btn.className='ctree-ornament-hit'+(slots[i]?' filled':' empty');
+      btn.style.left=pos.x+'%';btn.style.top=pos.y+'%';btn.setAttribute('aria-label',slots[i]?'트리 장식 '+(i+1)+' 수정':'트리 장식 추가');
+      if(slots[i]) { var preview=christmasSlotPreview(slots[i]); if(typeof preview==='string')btn.innerHTML=preview;else btn.appendChild(preview); }
+      else btn.innerHTML='<span class="ctree-add-mark">＋</span>';
+      btn.onclick=function(e){e.stopPropagation();christmasTreeActiveSlot=i;christmasTreePickerTab=slots[i]&&slots[i].type==='pet'?'pet':'char';openChristmasTreePicker();};
+      sky.appendChild(btn);
     });
+    if(P.own.indexOf('t_snowmidnight')<0) trigger.style.display='none'; else trigger.style.display='block';
+  }
+  function openChristmasTreePicker() {
+    var modal=document.getElementById('snowmidnightTreeModal');if(!modal)return;
+    modal.hidden=false;document.body.style.overflow='hidden';renderChristmasTreeEditor();
   }
   function renderChristmasTreeEditor() {
     var host=document.getElementById('christmasTreeEditor');if(!host)return;
-    renderChristmasTreeBadge();
     if(P.own.indexOf('t_snowmidnight')<0){host.innerHTML='<div class="ctree-locked">트리 모자와 루돌푸를 모두 구매하면 이 꾸미기가 열려요.</div>';return;}
-    var slots=christmasTreeSlots(),stage=document.createElement('div');
-    stage.className='ctree-stage';
-    stage.innerHTML='<div class="ctree-sky-stars"></div><div class="ctree-tree-shape"><i></i><i></i><i></i><i></i></div><div class="ctree-trunk"></div><div class="ctree-ground"></div><div class="ctree-title">MY CHRISTMAS TREE</div><div class="ctree-star">★</div><div class="ctree-lights"></div>';
-    CHRISTMAS_TREE_POS.forEach(function(pos,i){
-      var btn=document.createElement('button');btn.type='button';btn.className='ctree-slot'+(slots[i]?' filled':'')+(i===christmasTreeActiveSlot?' selected':'');
-      btn.style.left=pos.x+'%';btn.style.top=pos.y+'%';btn.setAttribute('aria-label','트리 장식 '+(i+1)+' 선택');
-      var preview=christmasSlotPreview(slots[i]);if(typeof preview==='string')btn.innerHTML=preview;else btn.appendChild(preview);
-      btn.onclick=function(){christmasTreeActiveSlot=i;renderChristmasTreeEditor();};
-      stage.appendChild(btn);
+    var slots=christmasTreeSlots(),slot=slots[christmasTreeActiveSlot];
+    host.innerHTML='<div class="ctree-picker-head"><div><b>트리 장식 꾸미기</b><small>캐릭터를 고르거나 보유 아이템으로 꾸며 보세요.</small></div><button type="button" class="ctree-remove">비우기</button></div><div class="ctree-tabs"><button data-tab="char">캐릭터</button><button data-tab="pet">반려동물</button></div><div class="ctree-options"></div><div class="ctree-accessories"></div><div class="ctree-shop-hint"><span>새로운 친구와 아이템으로 트리를 더 풍성하게!</span><button type="button">나무 상점</button></div>';
+    var options=host.querySelector('.ctree-options');
+    Array.prototype.forEach.call(host.querySelectorAll('.ctree-tabs button'),function(btn){
+      btn.classList.toggle('on',btn.dataset.tab===christmasTreePickerTab);
+      btn.onclick=function(){christmasTreePickerTab=btn.dataset.tab;renderChristmasTreeEditor();};
     });
-    host.innerHTML='<div class="ctree-intro"><strong>트리 장식 고르기</strong><span>빈 장식이나 캐릭터를 눌러 보유한 친구와 아이템을 배치해요.</span></div>';
-    host.appendChild(stage);
-    var picker=document.createElement('div');picker.className='ctree-picker';
-    var slot=slots[christmasTreeActiveSlot];
-    picker.innerHTML='<div class="ctree-picker-head"><b>장식 '+(christmasTreeActiveSlot+1)+'</b><button type="button" class="ctree-remove">비우기</button></div><div class="ctree-tabs"><button data-tab="char">캐릭터</button><button data-tab="pet">반려동물</button><button data-tab="item">꾸미기 아이템</button></div><div class="ctree-options"></div><div class="ctree-accessories"></div>';
-    var options=picker.querySelector('.ctree-options');
-    var tabBtns=picker.querySelectorAll('.ctree-tabs button');
-    Array.prototype.forEach.call(tabBtns,function(btn){btn.classList.toggle('on',btn.dataset.tab===christmasTreePickerTab);btn.onclick=function(){christmasTreePickerTab=btn.dataset.tab;renderChristmasTreeEditor();};});
     christmasTreeCatalog(christmasTreePickerTab).forEach(function(entry){
       var item=entry.item,b=document.createElement('button');b.type='button';
       b.className='ctree-choice'+(slot&&slot.type===entry.type&&slot.id===item.id?' on':'')+(!entry.owned?' locked':'');
-      if(entry.type==='char'){var cv=document.createElement('canvas');cv.width=76;cv.height=68;drawChar(cv.getContext('2d'),17,17,42,38,item,'smile',0);b.appendChild(cv);}
-      else if(entry.type==='pet'){b.innerHTML=petSvg(item.id,46);}
-      else {b.appendChild(christmasTreeItemPreview(item));}
+      if(entry.type==='char') { var cv=document.createElement('canvas');cv.width=128;cv.height=128;drawChar(cv.getContext('2d'),20,27,88,73,item,'smile',0);b.appendChild(cv); }
+      else b.innerHTML=petSvg(item.id,62);
       var nm=document.createElement('span');nm.textContent=item.n;b.appendChild(nm);
-      var state=document.createElement('small');state.textContent=entry.owned?'선택하기':'상점에서 보기';b.appendChild(state);
+      var state=document.createElement('small');state.textContent=entry.owned?'트리에 놓기':'상점에서 보기';b.appendChild(state);
       b.onclick=function(){
         if(!entry.owned){christmasOpenShop(entry.shop);return;}
         slots[christmasTreeActiveSlot]={type:entry.type,id:item.id,accessories:{}};
-        P.christmasTree=slots;saveChristmasTree();renderChristmasTreeEditor();
+        P.christmasTree=slots;saveChristmasTree();renderChristmasTreeBadge();renderChristmasTreeEditor();
       };
       options.appendChild(b);
     });
-    picker.querySelector('.ctree-remove').onclick=function(){slots[christmasTreeActiveSlot]=null;P.christmasTree=slots;saveChristmasTree();renderChristmasTreeEditor();};
+    host.querySelector('.ctree-remove').onclick=function(){slots[christmasTreeActiveSlot]=null;P.christmasTree=slots;saveChristmasTree();renderChristmasTreeBadge();closeChristmasTreeModal();};
     if(slot&&slot.type==='char'){
-      var acc=picker.querySelector('.ctree-accessories'),eq=slot.accessories||{};
-      acc.innerHTML='<b>이 캐릭터 꾸미기</b><div class="ctree-acc-groups"></div>';
+      var acc=host.querySelector('.ctree-accessories'),eq=slot.accessories||{};
+      acc.innerHTML='<b>캐릭터 아이템</b><div class="ctree-acc-groups"></div>';
       var groups=acc.querySelector('.ctree-acc-groups');
       [['hat','모자'],['face','얼굴'],['neck','목']].forEach(function(pair){
         var wrap=document.createElement('div');wrap.className='ctree-acc-row';var label=document.createElement('span');label.textContent=pair[1];wrap.appendChild(label);
-        var none=document.createElement('button');none.type='button';none.textContent='없음';none.className=!eq[pair[0]]?'on':'';none.onclick=function(){eq[pair[0]]='';slot.accessories=eq;saveChristmasTree();renderChristmasTreeEditor();};wrap.appendChild(none);
+        var none=document.createElement('button');none.type='button';none.textContent='없음';none.className=!eq[pair[0]]?'on':'';none.onclick=function(){eq[pair[0]]='';slot.accessories=eq;saveChristmasTree();renderChristmasTreeBadge();renderChristmasTreeEditor();};wrap.appendChild(none);
         ITEMS.filter(function(it){return it.s===pair[0];}).forEach(function(it){
           var owned=P.own.indexOf(it.id)>=0,b=document.createElement('button');b.type='button';
           b.textContent=owned?it.n:it.n+' · 상점';b.className=eq[pair[0]]===it.v?'on':'';
           if(!owned)b.classList.add('locked');
-          b.onclick=function(){if(!owned){christmasOpenShop(pair[0]);return;}eq[pair[0]]=it.v;slot.accessories=eq;saveChristmasTree();renderChristmasTreeEditor();};
+          b.onclick=function(){if(!owned){christmasOpenShop(pair[0]);return;}eq[pair[0]]=it.v;slot.accessories=eq;saveChristmasTree();renderChristmasTreeBadge();renderChristmasTreeEditor();};
           wrap.appendChild(b);
         });
         groups.appendChild(wrap);
       });
     }
-    host.appendChild(picker);
-    var shopHint=document.createElement('div');shopHint.className='ctree-shop-hint';
-    shopHint.innerHTML='<span>새로운 캐릭터와 꾸미기 아이템도 트리에 달 수 있어요.</span><button type="button">나무 상점 구경하기</button>';
-    shopHint.querySelector('button').onclick=function(){christmasOpenShop(christmasTreePickerTab==='char'?'ch':christmasTreePickerTab==='pet'?'pet':'hat');};
-    host.appendChild(shopHint);
+    host.querySelector('.ctree-shop-hint button').onclick=function(){christmasOpenShop(christmasTreePickerTab==='char'?'ch':'pet');};
+  }
+  function closeChristmasTreeModal() {
+    var modal=document.getElementById('snowmidnightTreeModal');if(modal)modal.hidden=true;
+    document.body.style.overflow=document.getElementById('shopOv')&&!document.getElementById('shopOv').hidden?'hidden':'';
   }
 
   function renderShop() {
@@ -4174,9 +4157,7 @@ var VIDEOS = {
     });
   }
   document.getElementById('shopBtn').onclick = openShop;
-  var treeTrigger=document.getElementById('snowmidnightTreeTrigger'),treeModal=document.getElementById('snowmidnightTreeModal');
-  function closeChristmasTreeModal(){if(treeModal)treeModal.hidden=true;document.body.style.overflow=document.getElementById('shopOv')&&!document.getElementById('shopOv').hidden?'hidden':'';}
-  if(treeTrigger)treeTrigger.onclick=function(){if(!treeModal)return;treeModal.hidden=false;document.body.style.overflow='hidden';renderChristmasTreeEditor();};
+  var treeModal=document.getElementById('snowmidnightTreeModal');
   var treeClose=document.getElementById('snowmidnightTreeClose');if(treeClose)treeClose.onclick=closeChristmasTreeModal;
   var treeBackdrop=document.getElementById('snowmidnightTreeBackdrop');if(treeBackdrop)treeBackdrop.onclick=closeChristmasTreeModal;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&treeModal&&!treeModal.hidden)closeChristmasTreeModal();});
