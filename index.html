@@ -480,6 +480,46 @@
 
 html.shop-only,html.shop-only body{background:transparent!important;margin:0!important;padding:0!important;min-height:100vh!important}.shop-only #app,.shop-only main{display:none!important}.shop-only .shop-ov{display:flex!important;position:fixed!important;inset:0!important;z-index:99999!important;overflow:auto!important;background:radial-gradient(80% 60% at 50% 30%,rgba(120,80,40,.5),rgba(18,10,5,.85))!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;padding:14px 10px!important}.shop-only .shop-ov[hidden]{display:flex!important}
 
+
+/* Snowy Midnight: layered tree scene and personal ornament editor */
+#christmasTreeEditor{margin:14px 0 18px;padding:14px;border:1px solid #526889;border-radius:18px;background:#14213c;color:#edf3ff;font-family:'Noto Sans KR',sans-serif}
+.ctree-intro{display:grid;gap:4px;margin-bottom:12px}.ctree-intro strong{font-size:15px;color:#fff}.ctree-intro span{font-size:11px;line-height:1.5;color:#c3d2e9}
+.ctree-stage{position:relative;width:100%;max-width:370px;margin:0 auto;aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#536784 0%,#344762 43%,#26364f 100%);isolation:isolate}
+.ctree-stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 8% 10%,#fff 98%,transparent),radial-gradient(3px 3px at 22% 25%,#fff 98%,transparent),radial-gradient(2px 2px at 40% 9%,#fff 98%,transparent),radial-gradient(3px 3px at 63% 19%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 7%,#fff 98%,transparent),radial-gradient(2px 2px at 92% 35%,#fff 98%,transparent),radial-gradient(3px 3px at 12% 56%,#fff 98%,transparent),radial-gradient(2px 2px at 75% 65%,#fff 98%,transparent);background-size:95px 120px;opacity:.9;z-index:-1}
+.ctree-sky-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 15% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 85% 27%,#fff 98%,transparent),radial-gradient(2px 2px at 12% 65%,#fff 98%,transparent),radial-gradient(2px 2px at 90% 70%,#fff 98%,transparent);opacity:.8}
+.ctree-title{position:absolute;top:4%;left:0;right:0;text-align:center;font-size:9px;font-weight:900;letter-spacing:2px;color:#dce8fb}
+.ctree-star{position:absolute;top:12%;left:calc(50% - 12px);font-size:25px;color:#ffdf75;text-shadow:0 0 10px #ffe9a4}
+.ctree-tree-shape{position:absolute;left:13%;top:20%;width:74%;height:68%;filter:drop-shadow(0 8px 5px #101a2b66)}
+.ctree-tree-shape:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#315b4d,#72977b 48%,#315c4c);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:12px}
+.ctree-tree-shape i{position:absolute;left:50%;transform:translateX(-50%);width:100%;height:32%;background:linear-gradient(100deg,#315e4e,#82a58a 48%,#3d6c58);clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:2px solid #a5c2a1}
+.ctree-tree-shape i:nth-child(1){top:8%;width:54%}.ctree-tree-shape i:nth-child(2){top:27%;width:72%}.ctree-tree-shape i:nth-child(3){top:48%;width:88%}.ctree-tree-shape i:nth-child(4){top:68%;width:100%}
+.ctree-trunk{position:absolute;left:45%;top:84%;width:10%;height:8%;background:#79553e;border-radius:2px}
+.ctree-ground{position:absolute;bottom:0;left:0;right:0;height:8%;background:linear-gradient(#f8fbff,#dfe9f4);border-radius:50% 50% 0 0}
+.ctree-garland{position:absolute;z-index:2;left:19%;width:62%;height:12%;border-bottom:2px solid #e6d49a;border-radius:0 0 50% 50%;pointer-events:none}
+.ctree-garland.g1{top:42%}.ctree-garland.g2{top:62%;left:14%;width:72%}
+.ctree-garland:after{content:"";position:absolute;inset:auto 0 -3px;height:6px;background:repeating-radial-gradient(circle at 8px 3px,#ffeaa2 0 2px,transparent 3px 18px);filter:drop-shadow(0 0 3px #ffe7a0)}
+.ctree-slot{position:absolute;z-index:4;transform:translate(-50%,-50%);width:54px;height:54px;border:2px solid #f6dc9c;border-radius:50%;display:grid;place-items:center;padding:2px;background:#fff8e8e8;box-shadow:0 2px 8px #0c172b55;cursor:pointer;overflow:hidden}
+.ctree-slot.selected{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #e8c56a99,0 3px 12px #0b172b88}
+.ctree-slot:not(.filled){background:#ffffff25;border:1.5px dashed #f7e6bb;color:#fff}
+.ctree-slot canvas{width:46px;height:43px;object-fit:contain}.ctree-slot svg{width:43px;height:45px;object-fit:contain}.ctree-plus{font:24px 'Noto Sans KR',sans-serif;color:#fff8d8}.ctree-item-icon{font-size:24px}
+.ctree-picker{margin:14px auto 0;max-width:370px;padding:12px;border:1px solid #526889;border-radius:14px;background:#1b2b49}
+.ctree-picker-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#fff;margin-bottom:9px}
+.ctree-picker button{font-family:'Noto Sans KR',sans-serif;cursor:pointer}
+.ctree-remove{border:1px solid #6b7f9e;border-radius:8px;background:#263a5c;color:#eaf2ff;padding:5px 9px;font-size:10px}
+.ctree-tabs{display:flex;gap:6px;margin-bottom:10px}.ctree-tabs button{flex:1;padding:7px 4px;border:1px solid #526889;border-radius:8px;background:#243957;color:#d8e4f5;font-size:10px}.ctree-tabs button.on{background:#e7d29b;color:#26334b;border-color:#e7d29b;font-weight:900}
+.ctree-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.ctree-choice{min-width:0;min-height:76px;padding:5px 3px;border:1px solid #526889;border-radius:9px;background:#253a5c;color:#edf3ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;line-height:1.25}
+.ctree-choice.on{border:2px solid #f2d58c;background:#3b4f6c}
+.ctree-choice canvas{width:48px;height:44px}.ctree-choice svg{width:43px;height:45px}.ctree-choice span{max-width:100%;overflow-wrap:anywhere}
+.ctree-empty{grid-column:1/-1;text-align:center;color:#c1d0e4;font-size:11px;padding:12px}
+.ctree-accessories{margin-top:12px;padding-top:10px;border-top:1px solid #465a78;color:#fff;font-size:11px}
+.ctree-acc-groups{display:grid;gap:8px;margin-top:7px}
+.ctree-acc-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.ctree-acc-row>span{width:34px;color:#c6d5e8;font-size:10px}
+.ctree-acc-row button{padding:5px 7px;border:1px solid #526889;border-radius:7px;background:#263a5c;color:#eaf2ff;font-size:9px}
+.ctree-acc-row button.on{background:#e7d29b;color:#26334b;border-color:#e7d29b}
+.ctree-locked{padding:16px;border:1px dashed #60789d;border-radius:12px;text-align:center;color:#dce8fb;font-size:12px}
+@media(max-width:430px){.ctree-slot{width:46px;height:46px}.ctree-slot canvas{width:40px;height:38px}.ctree-slot svg{width:38px;height:40px}.ctree-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 /* Seasonal theme scenery */
 body{position:relative;isolation:isolate}
 :root[data-theme="snowmidnight"]{--bg:#111a35;--fg:#edf3ff;--muted:#b6c4df;--accent:#9fc5f4;--line:#465a7e;--hl:#2c4166;--card:#1c2a49}
@@ -3223,7 +3263,7 @@ var VIDEOS = {
     if (db && user) cloud({ own: union('t_snowmidnight') });
     return true;
   }
-  function tabCount(t) { var h = 0, n = 0; tabList(t).forEach(function (it) { if (it.p > 0) { n++; if (P.own.indexOf(it.id) >= 0) h++; } }); if (t === 'theme') { n++; if (P.own.indexOf('t_winter') >= 0) h++; } return [h, n]; }
+  function tabCount(t) { var h = 0, n = 0; tabList(t).forEach(function (it) { if (it.p > 0) { n++; if (P.own.indexOf(it.id) >= 0) h++; } }); if (t === 'theme') { n += 2; if (P.own.indexOf('t_winter') >= 0) h++; if (P.own.indexOf('t_snowmidnight') >= 0) h++; } return [h, n]; }
   function collTotal() { var h = 0, n = 0; ['ch', 'hat', 'face', 'neck', 'theme', 'font', 'pet'].forEach(function (t) { var c = tabCount(t); h += c[0]; n += c[1]; }); return [h, n]; }
   function collPct() { var c = collTotal(); return c[1] ? Math.floor(c[0] / c[1] * 100) : 0; }
   var HEROES = CHARS.filter(function (c) { return c.h; }).length;
@@ -3895,7 +3935,8 @@ var VIDEOS = {
     });
     var INFO = { ch: '영웅·전설 캐릭터는 완료 코인으로 구매해요. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.', theme: '스노위 미드나잇은 크리스마스 트리 모자와 루돌푸를 모두 일반 코인으로 구매하면 무료로 해금돼요. 겨울 왕국은 시즌 종료로 신규 획득할 수 없어요.', font: '등급에 따라 구매 코인이 달라져요.', pet: '내 캐릭터 곁을 졸졸 따라다니는 전신 반려동물이에요. 말씀 화면과 TO-DO 프로필에서 함께 보여요. 모든 반려동물은 정가로 구매할 수 있어요.', ach: '업적을 달성하면 레벨이 올라요.', rank: '현재 보유한 코인 수를 기준으로 실시간으로 바뀌는 순위예요.' };
     var infoEl = document.getElementById('sinfo');
-    infoEl.innerHTML = shopTab === 'pet' ? '<div style="margin-top:8px">'+INFO.pet+'</div>' : shopTab === 'theme' ? '<div style="margin:0 0 10px;padding:12px 14px;border:1px solid #d7e2eb;border-radius:12px;background:#f7f9fb;color:#637789;font-size:12px;font-weight:700">❄️ 시즌 종료 · 2026년 11월 27일 정오 이후 신규 획득 불가<br><span style="font-weight:500">기존 보유자만 겨울 왕국 테마를 적용할 수 있어요.</span></div><div style="margin:0 0 10px;color:#5b7f9c;font-size:11px;font-weight:700">WINTER WONDERLAND · 눈 내리는 배경 · 설경 장식 · 반짝이는 눈꽃</div>' + INFO.theme : (INFO[shopTab] || '영웅·전설 등급은 완료 코인으로 구매해요. 예수님은 특별 전설 캐릭터입니다. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.');
+    infoEl.innerHTML = shopTab === 'pet' ? '<div style="margin-top:8px">'+INFO.pet+'</div>' : shopTab === 'theme' ? '<div style="margin:0 0 10px;padding:12px 14px;border:1px solid #435979;border-radius:12px;background:#182744;color:#edf3ff;font-size:12px;font-weight:700">❄️ SNOWY MIDNIGHT<br><span style="font-weight:500">두 아이템을 모두 직접 구매하면 테마와 나만의 크리스마스 트리 꾸미기가 무료로 열려요.</span></div>' + INFO.theme : (INFO[shopTab] || '영웅·전설 등급은 완료 코인으로 구매해요. 예수님은 특별 전설 캐릭터입니다. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.');
+    if (shopTab === 'theme') { var treeEditor = document.createElement('section'); treeEditor.id = 'christmasTreeEditor'; infoEl.appendChild(treeEditor); renderChristmasTreeEditor(); }
     var grid = document.getElementById('sgrid'), board = document.getElementById('sboard'), sc = document.getElementById('scol');
     if (shopTab === 'rank' || shopTab === 'ach') { sc.hidden = true; grid.hidden = true; board.hidden = false; if (shopTab === 'rank') renderBoard(); else renderAch(); return; }
     var cc = tabCount(shopTab), pc = cc[1] ? Math.round(cc[0] / cc[1] * 100) : 0, full = cc[1] > 0 && cc[0] >= cc[1];
