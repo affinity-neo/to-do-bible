@@ -658,7 +658,7 @@ main{position:relative;z-index:1}
 .ctree-tree-lights:after{content:"";position:absolute;left:-8%;top:30px;width:116%;height:48px;border-top:2px solid #ffcf45;border-radius:50%;background:radial-gradient(circle at 8% 14%,#ffef8a 0 2px,transparent 3px),radial-gradient(circle at 31% 33%,#ff5c62 0 3px,transparent 4px),radial-gradient(circle at 56% 38%,#77e6f0 0 3px,transparent 4px),radial-gradient(circle at 82% 27%,#ffe47c 0 3px,transparent 4px)}
 .ctree-ground{position:absolute;left:0;right:0;bottom:2%;height:8%;background:radial-gradient(ellipse at center,#f6f8fa 0 45%,transparent 72%);z-index:1}
 .ctree-ornament-hit{position:absolute;z-index:5;transform:translate(-50%,-50%);width:auto;min-width:29px;height:auto;min-height:38px;max-width:66px;padding:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:grid;place-items:center;pointer-events:auto;cursor:pointer;overflow:visible}
-.ctree-ornament-hit canvas{display:block;width:58px;height:58px;object-fit:contain;object-position:center;filter:drop-shadow(0 2px 1px #07152855)}
+.ctree-ornament-hit canvas{display:block;width:58px;height:55px;object-fit:contain;object-position:center;filter:drop-shadow(0 2px 1px #07152855)}
 .ctree-ornament-hit svg{display:block;width:54px!important;height:58px!important;object-fit:contain;overflow:visible;filter:drop-shadow(0 2px 1px #07152855)}
 .ctree-ornament-hit:hover{transform:translate(-50%,-50%) scale(1.08)}
 .ctree-add-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px dashed #fff1a7;color:#fff7cb;background:#078944aa;font:700 15px/1 'Noto Sans KR',sans-serif;box-shadow:0 1px 4px #07152855}
@@ -676,7 +676,7 @@ main{position:relative;z-index:1}
 .ctree-tabs{display:flex;gap:7px;margin-bottom:12px}.ctree-tabs button{flex:1;padding:9px 4px;border:1px solid #526a8c;border-radius:10px;background:#223956;color:#dbe6f6;font-size:11px}.ctree-tabs button.on{background:#c4d9f5;color:#172640;border-color:#c4d9f5;font-weight:900}
 .ctree-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
 .ctree-choice{min-width:0;min-height:112px;padding:8px 4px;border:1px solid #526a8c;border-radius:13px;background:#213754;color:#edf3ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;line-height:1.25}
-.ctree-choice canvas{width:68px;height:68px;object-fit:contain}.ctree-choice svg{width:62px!important;height:66px!important;object-fit:contain}
+.ctree-choice canvas{width:68px;height:65px;object-fit:contain}.ctree-choice svg{width:62px!important;height:66px!important;object-fit:contain}
 .ctree-choice span{max-width:100%;overflow-wrap:anywhere}.ctree-choice small{font-size:9px;color:#c3d3e9}
 .ctree-choice.on{border:2px solid #f3d978;background:#2d4668}
 .ctree-choice.locked{background:#1d2e48;border-style:dashed;color:#c0ccdd}
@@ -689,7 +689,7 @@ main{position:relative;z-index:1}
 .ctree-acc-row button.locked{border-style:dashed;color:#ffd987;background:#1d2e48}
 .ctree-shop-hint{margin-top:14px;padding:12px;border-radius:12px;background:#223956;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#d4e1f1;font-size:10px;line-height:1.4}
 .ctree-shop-hint button{flex:none;border-radius:9px;padding:8px 12px;background:#c4d9f5;color:#172640;font-size:10px;font-weight:900}
-@media(max-width:430px){#snowmidnightTreePage{left:4px;bottom:12px;width:112px;height:152px}.ctree-pine{left:9%;width:82%;height:78%}.ctree-ornament-hit{max-width:44px}.ctree-ornament-hit canvas{width:42px;height:46px}.ctree-ornament-hit svg{width:42px!important;height:46px!important}.ctree-options{grid-template-columns:repeat(3,minmax(0,1fr))}.ctree-modal-panel{max-height:94vh}.ctree-modal-head{padding:12px 14px}}
+@media(max-width:430px){#snowmidnightTreePage{left:4px;bottom:12px;width:112px;height:152px}.ctree-pine{left:9%;width:82%;height:78%}.ctree-ornament-hit{max-width:44px}.ctree-ornament-hit canvas{width:42px;height:40px}.ctree-ornament-hit svg{width:42px!important;height:46px!important}.ctree-options{grid-template-columns:repeat(3,minmax(0,1fr))}.ctree-modal-panel{max-height:94vh}.ctree-modal-head{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){:root[data-theme="snowmidnight"] body::before{animation:none}}
 </style>
 </head>
@@ -3995,11 +3995,10 @@ var VIDEOS = {
     if(!slot)return '<span class="ctree-plus">＋</span>';
     if(slot.type==='pet') { var pet=PETS.find(function(p){return p.id===slot.id;}); return pet?petSvg(pet.id,46):'<span>🐾</span>'; }
     if(slot.type==='item') { var item=ITEMS.find(function(it){return it.id===slot.id;}); return item?christmasTreeItemPreview(item):'<span>🎁</span>'; }
-    var ch=chById(slot.id),cv=document.createElement('canvas');cv.width=100;cv.height=92;cv.className='ctree-char-canvas';
-    var cx=cv.getContext('2d');drawChar(cx,22,25,56,45,ch,'smile',0);
+    var ch=chById(slot.id);
     var eq={hat:(slot.accessories||{}).hat||'',face:(slot.accessories||{}).face||'',neck:(slot.accessories||{}).neck||''};
-    drawAcc(cx,22,25,56,45,eq,ch);
-    return cv;
+    // Use the same avatar preview routine as the profile so its proportions never change.
+    return previewEl(ch,eq);
   }
   function saveChristmasTree() {
     saveLocal();
@@ -4056,7 +4055,7 @@ var VIDEOS = {
     christmasTreeCatalog(christmasTreePickerTab).forEach(function(entry){
       var item=entry.item,b=document.createElement('button');b.type='button';
       b.className='ctree-choice'+(slot&&slot.type===entry.type&&slot.id===item.id?' on':'')+(!entry.owned?' locked':'');
-      if(entry.type==='char') { var cv=document.createElement('canvas');cv.width=128;cv.height=128;drawChar(cv.getContext('2d'),20,27,88,73,item,'smile',0);b.appendChild(cv); }
+      if(entry.type==='char') { b.appendChild(previewEl(item,{})); }
       else b.innerHTML=petSvg(item.id,62);
       var nm=document.createElement('span');nm.textContent=item.n;b.appendChild(nm);
       var state=document.createElement('small');state.textContent=entry.owned?'트리에 놓기':'상점에서 보기';b.appendChild(state);
