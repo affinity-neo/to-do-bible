@@ -78,6 +78,23 @@ body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:0
 :root[data-theme="winter"] #app .w{background:linear-gradient(180deg,#ffffffa8,#f6fbffb8);border-left:1px solid #fff9;border-right:1px solid #fff9;box-shadow:0 0 70px #a6cce522;min-height:calc(100vh - 68px)}
 :root[data-theme="winter"] .nav{background:rgba(234,245,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @media(prefers-reduced-motion:reduce){:root[data-theme="winter"] body::before{animation:none}}
+
+<style id="snowmidnight-todo-theme-and-profile">
+:root[data-theme="snowmidnight"]{--bg:#f4f3eb;--fg:#394b5b;--mu:#748695;--pill:#e5ece5;--line:#d8dfd8;--card:#fffdf7;--acc:#668e7e;--accfg:#fff;color-scheme:light}
+:root[data-theme="snowmidnight"] body{background:#547b94!important;color:#394b5b!important;background-image:linear-gradient(180deg,#638ba2 0%,#7b9eb0 62%,#d8e2dc 100%)!important;background-attachment:fixed}
+:root[data-theme="snowmidnight"] body::before{inset:0;opacity:.26;background-image:radial-gradient(2px 2px at 8% 12%,#fff 98%,transparent),radial-gradient(2px 2px at 32% 28%,#fff 98%,transparent),radial-gradient(2px 2px at 58% 8%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 34%,#fff 98%,transparent),radial-gradient(2px 2px at 21% 66%,#fff 98%,transparent),radial-gradient(2px 2px at 72% 74%,#fff 98%,transparent);background-size:310px 350px;animation:snowmidnightTodoDrift 22s linear infinite;filter:none}
+:root[data-theme="snowmidnight"] body::after{left:-5vw;right:-5vw;bottom:-8px;height:48px;z-index:0;background:radial-gradient(140px 20px at 10% 100%,#f8f5eb 98%,transparent 100%),radial-gradient(180px 23px at 36% 100%,#f4f2e9 98%,transparent 100%),radial-gradient(160px 21px at 69% 100%,#faf8ef 98%,transparent 100%),radial-gradient(160px 22px at 94% 100%,#f3f2e9 98%,transparent 100%);filter:none}
+:root[data-theme="snowmidnight"] #app .w{background:linear-gradient(180deg,#f8f7efed,#f3f2e9ed)!important;color:#394b5b!important;border-left:1px solid #ffffff88;border-right:1px solid #ffffff88;box-shadow:0 0 52px #2c4c5e33;min-height:calc(100vh - 68px)}
+:root[data-theme="snowmidnight"] .nav{background:rgba(244,243,235,.92);border-top:1px solid #d8dfd8}
+:root[data-theme="snowmidnight"] .btn{background:#668e7e;color:#fff}
+@keyframes snowmidnightTodoDrift{from{transform:translateY(-2vh)}to{transform:translateY(8vh)}}
+@media(prefers-reduced-motion:reduce){:root[data-theme="snowmidnight"] body::before{animation:none}}
+/* Expand the owner's profile avatar into a horizontal rounded rectangle so both characters remain visible. */
+.av.l.has-buddy{width:166px;height:92px;border-radius:24px;flex:none;display:block;background:linear-gradient(135deg,#f8f6ed,#e7eee8);border:1px solid #d7e0d8;box-shadow:0 3px 10px #354b4b18;overflow:hidden}
+.av.l.has-buddy>img{position:absolute;left:6px;top:3px;width:61%;height:calc(100% - 6px);object-fit:contain;object-position:center;border-radius:0}
+.av.l.has-buddy .av-pet{position:absolute;right:5px;top:50%;bottom:auto;transform:translateY(-50%);width:72px;height:72px;border-radius:19px;background:#fffdf7;border:1px solid #d7e0d8;box-shadow:0 2px 6px #354b4b22;padding:2px}
+@media(max-width:430px){.av.l.has-buddy{width:146px;height:84px;border-radius:21px}.av.l.has-buddy>img{width:60%}.av.l.has-buddy .av-pet{width:64px;height:64px;border-radius:17px}}
+</style>
 </style></head><body>
 <div id="app"></div><div id="md"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
