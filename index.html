@@ -708,12 +708,17 @@ main{position:relative;z-index:1}
 :root[data-theme="snowmidnight"] #snowmidnightTreePage{
   position:fixed!important;
   left:max(8px,calc((100vw - 640px)/2 - 348px))!important;
-  bottom:18px!important;
+  bottom:-36px!important;
   width:330px!important;height:438px!important;
   z-index:35!important;pointer-events:none!important;
 }
 :root[data-theme="snowmidnight"] #snowmidnightTreePage[hidden]{display:none!important}
 #snowmidnightTreeTrigger{position:relative!important;width:100%!important;height:100%!important;pointer-events:none!important}
+#snowmidnightTreeModal{position:fixed!important;inset:0!important;z-index:99990!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:14px!important;pointer-events:auto!important}
+#snowmidnightTreeModal[hidden]{display:none!important}
+#snowmidnightTreeModal .ctree-modal-backdrop{position:absolute!important;inset:0!important;z-index:0!important}
+#snowmidnightTreeModal .ctree-modal-panel{position:relative!important;z-index:1!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;max-height:min(92vh,900px)!important}
+#christmasTreeEditor{position:relative!important;z-index:1!important;overflow:auto!important;overscroll-behavior:contain!important}
 .ctree-decor-sky{position:absolute!important;inset:0!important;pointer-events:none!important}
 .ctree-pine{
   position:absolute!important;left:6%!important;top:7%!important;width:88%!important;height:79%!important;
@@ -733,6 +738,18 @@ main{position:relative;z-index:1}
 .ctree-pine i:nth-child(2){top:31%!important;width:72%!important}
 .ctree-pine i:nth-child(3){top:51%!important;width:88%!important}
 .ctree-pine i:nth-child(4){top:70%!important;width:100%!important}
+.ctree-fixed-ornaments{position:absolute!important;inset:0!important;z-index:3!important;pointer-events:none!important}
+.ctree-fixed-ornaments i{position:absolute!important;width:15px!important;height:15px!important;border-radius:50%!important;border:2px solid #fff0c1!important;box-shadow:0 2px 5px #06162b66,inset 2px 2px 2px #ffffff99!important}
+.ctree-fixed-ornaments .o1{left:43%;top:24%;background:radial-gradient(circle at 35% 30%,#fff4c4,#e84c58 65%)!important}
+.ctree-fixed-ornaments .o2{left:26%;top:39%;background:radial-gradient(circle at 35% 30%,#fff4c4,#e8b83e 65%)!important}
+.ctree-fixed-ornaments .o3{left:65%;top:37%;background:radial-gradient(circle at 35% 30%,#fff4c4,#5ac9d0 65%)!important}
+.ctree-fixed-ornaments .o4{left:16%;top:57%;background:radial-gradient(circle at 35% 30%,#fff4c4,#d94c62 65%)!important}
+.ctree-fixed-ornaments .o5{left:46%;top:52%;background:radial-gradient(circle at 35% 30%,#fff4c4,#e8b83e 65%)!important}
+.ctree-fixed-ornaments .o6{left:76%;top:56%;background:radial-gradient(circle at 35% 30%,#fff4c4,#64c9a1 65%)!important}
+.ctree-fixed-ornaments .o7{left:31%;top:72%;background:radial-gradient(circle at 35% 30%,#fff4c4,#65a9e7 65%)!important}
+.ctree-fixed-ornaments .o8{left:63%;top:73%;background:radial-gradient(circle at 35% 30%,#fff4c4,#e85c68 65%)!important}
+.ctree-fixed-ornaments .ribbon{position:absolute!important;color:#ffe7a0!important;font:bold 21px/1 serif!important;text-shadow:0 1px 4px #07152899!important}
+.ctree-fixed-ornaments .r1{left:34%;top:29%}.ctree-fixed-ornaments .r2{left:72%;top:45%}.ctree-fixed-ornaments .r3{left:47%;top:67%}
 .ctree-top-star{
   position:absolute!important;z-index:3!important;left:calc(50% - 9px)!important;top:3%!important;
   font-size:23px!important;line-height:1!important;color:#ffd84e!important;text-shadow:0 0 5px #fff0a7!important;
@@ -771,10 +788,10 @@ main{position:relative;z-index:1}
 }
 /* 화면이 좁아져 본문과 겹칠 때는 트리를 작게, 본문은 항상 위에 표시 */
 @media(max-width:1100px) and (min-width:761px){
-  :root[data-theme="snowmidnight"] #snowmidnightTreePage{left:6px!important;width:194px!important;height:258px!important}
+  :root[data-theme="snowmidnight"] #snowmidnightTreePage{left:6px!important;bottom:-22px!important;width:194px!important;height:258px!important}
 }
 @media(max-width:760px){
-  :root[data-theme="snowmidnight"] #snowmidnightTreePage{left:2px!important;bottom:12px!important;width:148px!important;height:197px!important}
+  :root[data-theme="snowmidnight"] #snowmidnightTreePage{left:2px!important;bottom:-18px!important;width:148px!important;height:197px!important}
   .ctree-ornament-hit{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;max-width:38px!important}
   .ctree-ornament-hit canvas,.ctree-ornament-hit svg{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important}
 }
@@ -4131,7 +4148,7 @@ var VIDEOS = {
   function renderChristmasTreeBadge() {
     var trigger=document.getElementById('snowmidnightTreeTrigger');if(!trigger||!P)return;
     var slots=christmasTreeSlots();
-    trigger.innerHTML='<div class="ctree-decor-sky"><div class="ctree-pine"><i></i><i></i><i></i><i></i></div><span class="ctree-top-star">★</span><span class="ctree-tree-lights"></span></div>';
+    trigger.innerHTML='<div class="ctree-decor-sky"><div class="ctree-pine"><i></i><i></i><i></i><i></i></div><span class="ctree-top-star">★</span><span class="ctree-tree-lights"></span><div class="ctree-fixed-ornaments" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i><i class="o5"></i><i class="o6"></i><i class="o7"></i><i class="o8"></i><b class="ribbon r1">✦</b><b class="ribbon r2">✦</b><b class="ribbon r3">✦</b></div></div>';
     var sky=trigger.querySelector('.ctree-decor-sky');
     CHRISTMAS_TREE_POS.forEach(function(pos,i){
       var btn=document.createElement('button');btn.type='button';btn.className='ctree-ornament-hit'+(slots[i]?' filled':' empty');
@@ -4261,6 +4278,17 @@ var VIDEOS = {
     });
   }
   document.getElementById('shopBtn').onclick = openShop;
+  var treeTrigger=document.getElementById('snowmidnightTreeTrigger');
+  if(treeTrigger) treeTrigger.addEventListener('click',function(e){
+    var hit=e.target&&e.target.closest?e.target.closest('.ctree-ornament-hit'):null;
+    if(!hit)return;
+    e.preventDefault();e.stopPropagation();
+    var hits=Array.prototype.slice.call(treeTrigger.querySelectorAll('.ctree-ornament-hit'));
+    christmasTreeActiveSlot=Math.max(0,hits.indexOf(hit));
+    var slots=christmasTreeSlots();
+    christmasTreePickerTab=slots[christmasTreeActiveSlot]&&slots[christmasTreeActiveSlot].type==='pet'?'pet':'char';
+    openChristmasTreePicker();
+  },true);
   var treeModal=document.getElementById('snowmidnightTreeModal');
   var treeClose=document.getElementById('snowmidnightTreeClose');if(treeClose)treeClose.onclick=closeChristmasTreeModal;
   var treeBackdrop=document.getElementById('snowmidnightTreeBackdrop');if(treeBackdrop)treeBackdrop.onclick=closeChristmasTreeModal;
