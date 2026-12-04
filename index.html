@@ -513,8 +513,8 @@ main{position:relative;z-index:1}
 #bibleWalkabout .walk-pet svg{width:78px!important;height:86px!important;filter:drop-shadow(0 3px 2px #0003)}
 @keyframes walkBob{0%,100%{transform:translate(0,0)}18%{transform:translate(-10px,-4px)}36%{transform:translate(-18px,0)}55%{transform:translate(-9px,-5px)}72%{transform:translate(3px,0)}}
 @keyframes petPeek{0%,100%{transform:translate(0,0) rotate(4deg)}25%{transform:translate(5px,-12px) rotate(10deg)}50%{transform:translate(0,-3px) rotate(-4deg)}75%{transform:translate(-4px,-10px) rotate(3deg)}}
-#christmasLaunchBanner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px;padding:15px 18px;border:1px solid #a93b35;border-radius:16px;text-align:left;color:#fff7e9;background:radial-gradient(circle at 8% 18%,#fff8 0 2px,transparent 3px),linear-gradient(115deg,#9f252e,#b93435 48%,#145a3d);box-shadow:0 4px 0 #74252a,0 9px 18px #3d171b35;cursor:pointer;font-family:var(--ui)}
-#christmasLaunchBanner .christmas-banner-copy{display:grid;gap:5px;min-width:0}#christmasLaunchBanner .christmas-banner-copy small{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#f4d58a}#christmasLaunchBanner .christmas-banner-copy strong{font-size:clamp(15px,3.5vw,21px);line-height:1.3;color:#fff8e8}#christmasLaunchBanner .christmas-banner-copy b{font-size:12px;color:#e4f1df}#christmasLaunchBanner .christmas-banner-copy em{font-style:normal;font-size:11px;font-weight:900;color:#ffe09b}#christmasLaunchBanner .christmas-banner-samples{display:flex;align-items:end;gap:5px;flex:none}#christmasLaunchBanner .christmas-sample{display:grid;justify-items:center;gap:0;font-size:10px;font-weight:800;color:#79563b}#christmasLaunchBanner canvas{width:76px;height:73px;display:block}@media(max-width:430px){#christmasLaunchBanner{padding:12px 10px;gap:4px}#christmasLaunchBanner .christmas-banner-copy b,#christmasLaunchBanner .christmas-banner-copy em{font-size:10px}#christmasLaunchBanner canvas{width:55px;height:53px}}
+#christmasLaunchBanner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px;padding:16px 18px;border:1px solid #a91f2a;border-radius:16px;text-align:left;color:#fff;background:#c92735;box-shadow:0 4px 0 #8f1825,0 9px 18px #3d171b35;cursor:pointer;font-family:'Noto Sans KR',sans-serif}
+#christmasLaunchBanner .christmas-banner-copy{display:grid;gap:6px;min-width:0;font-family:'Noto Sans KR',sans-serif}#christmasLaunchBanner .christmas-banner-copy strong{font-size:clamp(16px,3.7vw,22px);line-height:1.3;color:#fff;font-weight:900}#christmasLaunchBanner .christmas-banner-copy b{font-size:clamp(12px,2.8vw,15px);color:#fff;font-weight:800}#christmasLaunchBanner .christmas-banner-copy em{font-style:normal;font-size:clamp(15px,3.3vw,20px);font-weight:900;color:#fff;line-height:1.35}#christmasLaunchBanner .christmas-banner-copy em s{font-size:.72em;opacity:.72;margin-left:5px}#christmasLaunchBanner .christmas-banner-gift{font-size:11px;color:#fff;font-weight:700;line-height:1.4}#christmasLaunchBanner .christmas-banner-samples{display:flex;align-items:end;gap:5px;flex:none}#christmasLaunchBanner .christmas-sample{display:grid;justify-items:center;gap:0;font-size:10px;font-weight:800;color:#fff;font-family:'Noto Sans KR',sans-serif}#christmasLaunchBanner canvas{width:76px;height:73px;display:block}@media(max-width:430px){#christmasLaunchBanner{padding:12px 10px;gap:4px}#christmasLaunchBanner .christmas-banner-copy em{font-size:14px}#christmasLaunchBanner .christmas-banner-gift{font-size:9px}#christmasLaunchBanner canvas{width:55px;height:53px}}
 #winterLaunchBanner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-10px 0 24px;padding:14px 16px;border:1px solid #9bc9e8;border-radius:16px;text-align:left;color:#16466b;background:radial-gradient(circle at 90% 10%,#fff 0 2px,transparent 3px),radial-gradient(circle at 78% 80%,#fff 0 3px,transparent 4px),linear-gradient(115deg,#f3fbff,#d9efff 55%,#b8dcf5);box-shadow:0 4px 0 #80b5d8,0 9px 18px #3c83b522;cursor:pointer;position:relative;overflow:hidden;font-family:var(--ui)}
 #winterLaunchBanner .winter-promo-copy{display:grid;gap:4px;position:relative;z-index:1;min-width:0}
 #winterLaunchBanner small{font-size:9px;font-weight:900;letter-spacing:1.3px;color:#397ca7}
@@ -552,7 +552,7 @@ main{position:relative;z-index:1}
 <body>
 <main>
   <header><div class="date" id="date"></div><h1 id="title"></h1><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button id="unifiedTodoOpen" type="button" aria-controls="unifiedTodoPanel" aria-expanded="false" style="display:inline-block;padding:9px 14px;border:0;border-radius:999px;background:var(--hl);color:var(--fg);font:600 .85rem var(--ui);cursor:pointer">To do 쓰러 가기</button></div></header>
-  <button id="christmasLaunchBanner" type="button" aria-label="크리스마스 트리 모자 시즌 할인 구경하기"><span class="christmas-banner-copy"><small>🎄 CHRISTMAS SEASON · LIMITED ITEM</small><strong>반짝반짝 크리스마스 트리 모자!</strong><b>오너먼트를 콕콕 달아 귀여운 겨울 룩 완성하기</b><em>트리 모자 200 일반 코인 + 루돌푸 150 일반 코인 모두 구매 시 테마 무료</em></span><span class="christmas-banner-samples"><span class="christmas-sample"><canvas id="christmasKoala" width="200" height="192"></canvas><small>코알라</small></span><span class="christmas-sample"><canvas id="christmasJesus" width="200" height="192"></canvas><small>예수님</small></span></span></button>
+  <button id="christmasLaunchBanner" type="button" aria-label="크리스마스 트리 모자 할인 및 루돌푸 신규 반려동물 보기"><span class="christmas-banner-copy"><strong>🎄 크리스마스 트리 모자 시즌 할인!</strong><b>루돌푸 반려동물 신규 출시 🦌</b><em>12월 24일까지 · 200 일반 코인 <s>600</s></em><span class="christmas-banner-gift">트리 모자 + 루돌푸 모두 구매하면 스노위 미드나잇 테마 무료</span></span><span class="christmas-banner-samples"><span class="christmas-sample"><canvas id="christmasKoala" width="200" height="192"></canvas><small>코알라</small></span><span class="christmas-sample"><canvas id="christmasJesus" width="200" height="192"></canvas><small>예수님</small></span></span></button>
 
 
   <div class="player">
@@ -2663,7 +2663,7 @@ var VIDEOS = {
     { id: 'h_crown', s: 'hat', v: 'crown', n: '왕관', p: 80 },
     { id: 'h_tree', s: 'hat', v: 'tree', n: '크리스마스 트리 모자', p: 600 },
     { id: 'f_mask', s: 'face', v: 'mask', n: '마스크', p: 14 }, { id: 'f_glasses', s: 'face', v: 'glasses', n: '동그란 안경', p: 18 },
-    { id: 'f_stache', s: 'face', v: 'stache', n: '콧수염', p: 24 }, { id: 'f_shades', s: 'face', v: 'shades', n: '선글라스', p: 31 },
+    { id: 'f_stache', s: 'face', v: 'stache', n: '콧수염', p: 24 }, { id: 'f_white_stache', s: 'face', v: 'white_stache', n: '흰 콧수염', p: 28 }, { id: 'f_shades', s: 'face', v: 'shades', n: '선글라스', p: 31 },
     { id: 'n_scarf', s: 'neck', v: 'scarf', n: '빨간 목도리', p: 16 },
     { id: 'n_bow', s: 'neck', v: 'bow', n: '나비넥타이', p: 26 }, { id: 'n_bell', s: 'neck', v: 'bell', n: '방울 목걸이', p: 34 },
     { id: 'n_flower', s: 'neck', v: 'flower', n: '꽃 목걸이', p: 40 }, { id: 'n_cross', s: 'neck', v: 'cross', n: '십자가 목걸이', p: 52 },
@@ -2752,7 +2752,7 @@ var VIDEOS = {
     if (['hphone','rainbow','fish','choker'].indexOf(P.eq.neck) >= 0) P.eq.neck = '';
     if (P.eq.hat === 'pirate') P.eq.hat = '';
   }
-  function blank() { return { wc: 0, gc: 0, sc: 0, tot: 0, wtot: 0, gtot: 0, stot: 0, own: [], christmasBought: [], sunhyeOwnedChars: [], sunhyeLegacyOwnBackup: [], eq: { ch: 'c0', hat: '', face: '', neck: '', theme: 'auto', font: 'default' }, wk: [], gr: [], stat: {}, ach: [] }; }
+  function blank() { return { wc: 0, gc: 0, sc: 0, tot: 0, wtot: 0, gtot: 0, stot: 0, own: [], christmasBought: [], christmasTree: [], sunhyeOwnedChars: [], sunhyeLegacyOwnBackup: [], eq: { ch: 'c0', hat: '', face: '', neck: '', theme: 'auto', font: 'default' }, wk: [], gr: [], stat: {}, ach: [] }; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pkey() { return 'prof:' + user; }
   function mergeProfile(a, b) {
@@ -2768,6 +2768,7 @@ var VIDEOS = {
       var aa = Array.isArray(out[k]) ? out[k] : [], bb = Array.isArray(b[k]) ? b[k] : [];
       out[k] = aa.concat(bb.filter(function(v) { return aa.indexOf(v) < 0; }));
     });
+    if (Array.isArray(b.christmasTree)) out.christmasTree = b.christmasTree;
     if ((!Array.isArray(out.sunhyeLegacyOwnBackup) || !out.sunhyeLegacyOwnBackup.length) && Array.isArray(b.sunhyeLegacyOwnBackup)) out.sunhyeLegacyOwnBackup = b.sunhyeLegacyOwnBackup.slice();
     if (out.own.length && !cloudOwn.length) out.eq = Object.assign({}, out.eq || {});
     else out.eq = Object.assign({}, out.eq || {}, b.eq || {});
@@ -2827,7 +2828,7 @@ var VIDEOS = {
     }
     // 선혜에게 지급한 토끼(c1)와 다윗(h0)은 매 로그인·동기화 때도 보유 처리합니다.
     // 장착 중인 캐릭터만 남기며 기존 목록을 덮어쓰지 않습니다.
-    ['c1','h0'].forEach(function(id) {
+    ['c1','h0','h2'].forEach(function(id) {
       if (charIds.indexOf(id) >= 0 && P.sunhyeOwnedChars.indexOf(id) < 0) {
         P.sunhyeOwnedChars.push(id); changed = true;
       }
@@ -2904,7 +2905,7 @@ var VIDEOS = {
     if (!marker) return false;
     P.gr = Array.isArray(P.gr) ? P.gr : [];
     P.own = Array.isArray(P.own) ? P.own : [];
-    var ids = who === '지민' ? ['c1'] : who === '선혜' ? ['c1','h0'] : ['h3'];
+    var ids = who === '지민' ? ['c1'] : who === '선혜' ? ['c1','h0','h2'] : ['h3'];
     var changed = false;
     // 지급 마커가 이미 있어도 보유 목록에서 빠졌다면 다시 복구합니다.
     ids.forEach(function(id) { if (P.own.indexOf(id) < 0) { P.own.push(id); changed = true; } });
@@ -3063,7 +3064,7 @@ var VIDEOS = {
     if (!P || String(user || '').replace(/\s+/g, '') !== '선혜') return false;
     var marker = 'sunhye_christmas_collection_20261204_v1';
     P.gr = Array.isArray(P.gr) ? P.gr : []; P.own = Array.isArray(P.own) ? P.own : [];
-    var ids = ['h_tree','pet_rudolph'], changed = false;
+    var ids = ['h_tree','pet_rudolph','h2','f_white_stache'], changed = false;
     ids.forEach(function(id){ if(P.own.indexOf(id)<0){P.own.push(id);changed=true;} });
     if(P.gr.indexOf(marker)<0){P.gr.push(marker);changed=true;}
     if(changed){saveLocal();if(db&&user)cloud({own:firebase.firestore.FieldValue.arrayUnion.apply(null,ids),gr:union(marker)});}
@@ -3444,8 +3445,10 @@ var VIDEOS = {
     if (eq.face === 'mask') {
       ctx.fillStyle = '#bfe3f6'; ctx.strokeStyle = '#6aa8c9'; ctx.lineWidth = 1.6; rrect(ctx, x + w * 0.1, ey + 4, w * 0.8, y + h - ey - 2, 8); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = 'rgba(80,140,180,.6)'; for (i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(x + w * 0.18, ey + 10 + i * 5); ctx.lineTo(x + w * 0.82, ey + 10 + i * 5); ctx.stroke(); }
-    } else if (eq.face === 'stache') {
-      ctx.fillStyle = '#5a3a22'; for (i = -1; i <= 1; i += 2) { ctx.beginPath(); ctx.ellipse(cx + i * 6, ey + 8, 7, 3, i * 0.35, 0, 6.3); ctx.fill(); }
+    } else if (eq.face === 'stache' || eq.face === 'white_stache') {
+      ctx.fillStyle = eq.face === 'white_stache' ? '#fffdf5' : '#5a3a22';
+      ctx.strokeStyle = eq.face === 'white_stache' ? '#c9c6bf' : 'transparent'; ctx.lineWidth = 0.8;
+      for (i = -1; i <= 1; i += 2) { ctx.beginPath(); ctx.ellipse(cx + i * 6, ey + 8, 7, 3.4, i * 0.35, 0, 6.3); ctx.fill(); if(eq.face === 'white_stache') ctx.stroke(); }
     }
     if (eq.neck === 'tie') {
       ctx.fillStyle = '#c0392b'; ctx.strokeStyle = '#7a1f16'; ctx.lineWidth = 1.2; rrect(ctx, cx - 4, y + h - 2, 8, 6, 2); ctx.fill(); ctx.stroke();
