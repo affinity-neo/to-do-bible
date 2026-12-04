@@ -648,6 +648,16 @@ main{position:relative;z-index:1}
 #snowmidnightTreePage[hidden]{display:none}
 #snowmidnightTreeTrigger{pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:76px;height:88px;padding:5px;border:1px solid #d7dfd7;border-radius:20px;background:#fbf8efed;box-shadow:0 4px 14px #344d5b22;cursor:pointer;color:#516e62;font:800 8px/1 'Noto Sans KR',sans-serif;letter-spacing:1px}
 #snowmidnightTreeTrigger .mini-tree{font-size:47px;line-height:1.1;filter:drop-shadow(0 2px 1px #0002)}
+#snowmidnightTreeTrigger{width:92px;height:112px;gap:2px;padding:5px 4px}
+#snowmidnightTreeTrigger .mini-tree-stage{position:relative;display:block;width:78px;height:88px;overflow:hidden;border-radius:13px;background:linear-gradient(180deg,#6b91a6,#a7bfbd 80%,#f0eee2)}
+#snowmidnightTreeTrigger .mini-tree-pine{position:absolute;left:13px;top:12px;width:52px;height:72px;background:linear-gradient(100deg,#517b62,#9db897 50%,#5d8569);clip-path:polygon(50% 0,100% 100%,0 100%)}
+#snowmidnightTreeTrigger .mini-tree-star{position:absolute;z-index:2;left:34px;top:5px;font-size:15px;color:#f5d77f;line-height:1}
+#snowmidnightTreeTrigger .mini-tree-decorations{position:absolute;inset:0;z-index:3}
+#snowmidnightTreeTrigger .mini-tree-decoration{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:20px;height:20px;overflow:visible}
+#snowmidnightTreeTrigger .mini-tree-decoration canvas{width:22px;height:20px;object-fit:contain}
+#snowmidnightTreeTrigger .mini-tree-decoration svg{width:20px!important;height:21px!important;object-fit:contain}
+#snowmidnightTreeTrigger .mini-tree-label{font-size:8px;letter-spacing:1px;color:#516e62}
+@media(max-width:430px){#snowmidnightTreePage{left:8px;bottom:12px}#snowmidnightTreeTrigger{width:78px;height:98px}#snowmidnightTreeTrigger .mini-tree-stage{width:68px;height:76px}#snowmidnightTreeTrigger .mini-tree-pine{left:11px;top:10px;width:46px;height:62px}#snowmidnightTreeTrigger .mini-tree-star{left:29px;top:3px}}
 #snowmidnightTreeModal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;pointer-events:auto}
 #snowmidnightTreeModal[hidden]{display:none}
 .ctree-modal-backdrop{position:absolute;inset:0;background:#263d4d70;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
@@ -4025,8 +4035,21 @@ var VIDEOS = {
     }
     return P.christmasTree;
   }
+  function renderChristmasTreeBadge() {
+    var trigger=document.getElementById('snowmidnightTreeTrigger');if(!trigger||!P)return;
+    var slots=christmasTreeSlots();
+    trigger.innerHTML='<span class="mini-tree-stage"><i class="mini-tree-pine"></i><i class="mini-tree-star">★</i><span class="mini-tree-decorations"></span></span><span class="mini-tree-label">MY TREE</span>';
+    var deco=trigger.querySelector('.mini-tree-decorations');
+    CHRISTMAS_TREE_POS.forEach(function(pos,i){
+      var slot=slots[i];if(!slot)return;
+      var item=document.createElement('span');item.className='mini-tree-decoration';item.style.left=pos.x+'%';item.style.top=pos.y+'%';
+      var preview=christmasSlotPreview(slot);if(typeof preview==='string')item.innerHTML=preview;else item.appendChild(preview);
+      deco.appendChild(item);
+    });
+  }
   function renderChristmasTreeEditor() {
     var host=document.getElementById('christmasTreeEditor');if(!host)return;
+    renderChristmasTreeBadge();
     if(P.own.indexOf('t_snowmidnight')<0){host.innerHTML='<div class="ctree-locked">트리 모자와 루돌푸를 모두 구매하면 이 꾸미기가 열려요.</div>';return;}
     var slots=christmasTreeSlots(),stage=document.createElement('div');
     stage.className='ctree-stage';
