@@ -3772,7 +3772,7 @@ var VIDEOS = {
       var owned = winterReward ? P.own.indexOf('t_winter') >= 0 : (it.p === 0 || P.own.indexOf(it.id) >= 0), rk = rarity(it, cur);
       var premiumChars = CHARS.filter(function (c) { return !!c.h; }).sort(function (a, b) { if (a.id === 'h6') return 1; if (b.id === 'h6') return -1; return CHARS.indexOf(a) - CHARS.indexOf(b); });
       var premiumIndex = premiumChars.findIndex(function (c) { return c.id === it.id; });
-      var successPrice = shopTab === 'pet' ? (rk === 'rare' ? 5 : rk === 'epic' ? 12 : rk === 'leg' ? 20 : 0) : (shopTab === 'ch' && premiumIndex >= 0 ? (premiumIndex === premiumChars.length - 1 ? 31 : premiumIndex === 3 ? 6 : premiumIndex === 4 ? 7 : premiumIndex === 5 ? 9 : premiumIndex + 5) : (rk === 'leg' ? 25 : rk === 'epic' ? 8 : 0));
+      var successPrice = shopTab === 'pet' ? (rk === 'rare' ? 5 : rk === 'epic' ? 12 : rk === 'leg' ? 20 : 0) : (shopTab === 'ch' && premiumIndex >= 3 ? (premiumIndex === premiumChars.length - 1 ? 31 : premiumIndex === 3 ? 6 : premiumIndex === 4 ? 7 : premiumIndex === 5 ? 9 : premiumIndex + 5) : (rk === 'leg' ? 25 : rk === 'epic' ? 8 : 0));
       var seasonalHat = shopTab === 'hat' && it.id === 'h_tree';
       var payType = shopTab === 'pet' ? (rk === 'com' ? 'gc' : 'sc') : (successPrice ? 'sc' : cur), payPrice = seasonalHat ? 25 : (successPrice || it.p);
       var on = shopTab === 'ch' ? P.eq.ch === it.id : shopTab === 'theme' ? (P.eq.theme || 'auto') === it.t : shopTab === 'font' ? (P.eq.font || 'default') === it.f : shopTab === 'pet' ? (P.eq.pet || '') === it.id : P.eq[shopTab] === it.v;
