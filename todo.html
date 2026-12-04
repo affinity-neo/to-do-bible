@@ -293,7 +293,7 @@ function localBuddyFor(u){
  if(u&&D&&u.name===D.name){try{profile=JSON.parse(localStorage.getItem('prof:'+u.name)||'null');companion=JSON.parse(localStorage.getItem('bible-companion:'+u.name)||'null')}catch(e){}}
  return {avatar:(companion&&companion.avatarData)||(profile&&profile.avatarData)||(u&&u.avatarData)||'',pet:(companion&&companion.pet)||(profile&&profile.eq&&profile.eq.pet)||(u&&u.eq&&u.eq.pet)||''};
 }
-const avt=(u,s)=>{const buddy=localBuddyFor(u),img=buddy.avatar,pet=buddy.pet;return '<div class="av'+(s?' l':'')+(img?' has-buddy':'')+'">'+(img?'<img src="'+img+'" alt="">':esc((u?.name||'?')[0]))+(img&&pet?'<span class="av-pet">'+petBuddySvg(pet)+'</span>':'')+'</div>'};
+const avt=(u,s)=>{const buddy=localBuddyFor(u),img=buddy.avatar,pet=buddy.pet,hasBuddy=!!(img||pet);return '<div class="av'+(s?' l':'')+(hasBuddy?' has-buddy':'')+'">'+(img?'<img src="'+img+'" alt="">':esc((u?.name||'?')[0]))+(pet?'<span class="av-pet">'+petBuddySvg(pet)+'</span>':'')+'</div>'};
 
 function petBuddySvg(id,size){
  var n=size||68,w=n,h=Math.round(n*1.03),o='#bd7843',stroke=o,ink='#38271d',blush='#ffc9c2';
