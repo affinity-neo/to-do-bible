@@ -501,6 +501,8 @@ main{position:relative;z-index:1}
 #bibleWalkabout .walk-pet svg{width:78px!important;height:86px!important;filter:drop-shadow(0 3px 2px #0003)}
 @keyframes walkBob{0%,100%{transform:translate(0,0)}18%{transform:translate(-10px,-4px)}36%{transform:translate(-18px,0)}55%{transform:translate(-9px,-5px)}72%{transform:translate(3px,0)}}
 @keyframes petPeek{0%,100%{transform:translate(0,0) rotate(4deg)}25%{transform:translate(5px,-12px) rotate(10deg)}50%{transform:translate(0,-3px) rotate(-4deg)}75%{transform:translate(-4px,-10px) rotate(3deg)}}
+#christmasLaunchBanner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px;padding:15px 18px;border:1px solid #e6c98c;border-radius:16px;text-align:left;color:#563b2c;background:radial-gradient(circle at 8% 18%,#fff8 0 2px,transparent 3px),linear-gradient(115deg,#fff8e9,#f5e2c2 55%,#e6c69a);box-shadow:0 4px 0 #d5b67f,0 9px 18px #805b2520;cursor:pointer;font-family:var(--ui)}
+#christmasLaunchBanner .christmas-banner-copy{display:grid;gap:5px;min-width:0}#christmasLaunchBanner .christmas-banner-copy small{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#9b5635}#christmasLaunchBanner .christmas-banner-copy strong{font-size:clamp(15px,3.5vw,21px);line-height:1.3;color:#285b3c}#christmasLaunchBanner .christmas-banner-copy b{font-size:12px;color:#79563b}#christmasLaunchBanner .christmas-banner-copy em{font-style:normal;font-size:11px;font-weight:900;color:#b44338}#christmasLaunchBanner .christmas-banner-samples{display:flex;align-items:end;gap:5px;flex:none}#christmasLaunchBanner .christmas-sample{display:grid;justify-items:center;gap:0;font-size:10px;font-weight:800;color:#79563b}#christmasLaunchBanner canvas{width:76px;height:73px;display:block}@media(max-width:430px){#christmasLaunchBanner{padding:12px 10px;gap:4px}#christmasLaunchBanner .christmas-banner-copy b,#christmasLaunchBanner .christmas-banner-copy em{font-size:10px}#christmasLaunchBanner canvas{width:55px;height:53px}}
 #winterLaunchBanner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-10px 0 24px;padding:14px 16px;border:1px solid #9bc9e8;border-radius:16px;text-align:left;color:#16466b;background:radial-gradient(circle at 90% 10%,#fff 0 2px,transparent 3px),radial-gradient(circle at 78% 80%,#fff 0 3px,transparent 4px),linear-gradient(115deg,#f3fbff,#d9efff 55%,#b8dcf5);box-shadow:0 4px 0 #80b5d8,0 9px 18px #3c83b522;cursor:pointer;position:relative;overflow:hidden;font-family:var(--ui)}
 #winterLaunchBanner .winter-promo-copy{display:grid;gap:4px;position:relative;z-index:1;min-width:0}
 #winterLaunchBanner small{font-size:9px;font-weight:900;letter-spacing:1.3px;color:#397ca7}
@@ -538,6 +540,7 @@ main{position:relative;z-index:1}
 <body>
 <main>
   <header><div class="date" id="date"></div><h1 id="title"></h1><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button id="unifiedTodoOpen" type="button" aria-controls="unifiedTodoPanel" aria-expanded="false" style="display:inline-block;padding:9px 14px;border:0;border-radius:999px;background:var(--hl);color:var(--fg);font:600 .85rem var(--ui);cursor:pointer">To do 쓰러 가기</button></div></header>
+  <button id="christmasLaunchBanner" type="button" aria-label="크리스마스 트리 모자 시즌 할인 구경하기"><span class="christmas-banner-copy"><small>🎄 CHRISTMAS SEASON · LIMITED ITEM</small><strong>반짝반짝 크리스마스 트리 모자!</strong><b>오너먼트를 콕콕 달아 귀여운 겨울 룩 완성하기</b><em>시즌 출시가 25 말씀 코인 · 정상가 40</em></span><span class="christmas-banner-samples"><span class="christmas-sample"><canvas id="christmasKoala" width="200" height="192"></canvas><small>코알라</small></span><span class="christmas-sample"><canvas id="christmasJesus" width="200" height="192"></canvas><small>예수님</small></span></span></button>
 
 
   <div class="player">
@@ -2633,6 +2636,7 @@ var VIDEOS = {
     { id: 'h_party', s: 'hat', v: 'party', n: '고깔모자', p: 33 }, { id: 'h_shep', s: 'hat', v: 'shep', n: '양치기 두건', p: 38 },
     { id: 'h_santa', s: 'hat', v: 'santa', n: '산타 모자', p: 45 }, { id: 'h_halo', s: 'hat', v: 'halo', n: '천사 링', p: 55 },
     { id: 'h_crown', s: 'hat', v: 'crown', n: '왕관', p: 80 },
+    { id: 'h_tree', s: 'hat', v: 'tree', n: '크리스마스 트리 모자', p: 40 },
     { id: 'f_mask', s: 'face', v: 'mask', n: '마스크', p: 14 }, { id: 'f_glasses', s: 'face', v: 'glasses', n: '동그란 안경', p: 18 },
     { id: 'f_stache', s: 'face', v: 'stache', n: '콧수염', p: 24 }, { id: 'f_shades', s: 'face', v: 'shades', n: '선글라스', p: 31 },
     { id: 'n_scarf', s: 'neck', v: 'scarf', n: '빨간 목도리', p: 16 },
@@ -3434,6 +3438,13 @@ var VIDEOS = {
       ctx.beginPath(); ctx.moveTo(cx - s, y + 3); ctx.quadraticCurveTo(cx - s * 0.6, y - 16, cx + s * 1.3, y - 13); ctx.quadraticCurveTo(cx + s * 0.9, y - 4, cx + s, y + 3); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ccc'; rrect(ctx, cx - s * 1.1, y - 1, s * 2.2, 7, 3.5); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.arc(cx + s * 1.3, y - 13, 4, 0, 6.3); ctx.fill(); ctx.stroke();
+    } else if (eq.hat === 'tree') {
+      ctx.fillStyle = '#23834d'; ctx.strokeStyle = '#145b38'; ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.moveTo(cx, y - 25); ctx.lineTo(cx - s * 1.05, y - 3); ctx.lineTo(cx - s * .48, y - 3); ctx.lineTo(cx - s * 1.35, y + 5); ctx.lineTo(cx + s * 1.35, y + 5); ctx.lineTo(cx + s * .48, y - 3); ctx.lineTo(cx + s * 1.05, y - 3); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#8b5a35'; ctx.fillRect(cx - 3, y + 3, 6, 5);
+      ctx.fillStyle = '#ffd447'; star5(ctx, cx, y - 24, 4.5); ctx.fill();
+      var baubles = [{x:-.55,y:-5,c:'#e34a4a'},{x:.45,y:-5,c:'#4da5df'},{x:-.2,y:-13,c:'#ffd447'},{x:.65,y:0,c:'#e7a0c4'},{x:-.85,y:0,c:'#fff1d0'}];
+      baubles.forEach(function(o){ctx.fillStyle=o.c;ctx.strokeStyle='rgba(90,55,25,.45)';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(cx+o.x*s,y+o.y,Math.max(1.8,s*.19),0,6.3);ctx.fill();ctx.stroke();});
     } else if (eq.hat === 'laurel') {
       ctx.fillStyle = '#5aa14a'; ctx.strokeStyle = '#2f6f27'; ctx.lineWidth = 1;
       for (k = 0; k <= 8; k++) { a = Math.PI + k / 8 * Math.PI; ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * s * 1.3, y + 6 + Math.sin(a) * s * 0.85, 5.5, 2.6, a + Math.PI / 2, 0, 6.3); ctx.fill(); ctx.stroke(); }
@@ -3755,30 +3766,20 @@ var VIDEOS = {
     else if (shopTab === 'theme') list = THEMES.slice().sort(function (a, b) { var rank = { winter: 0, auto: 1, light: 2, dark: 3 }; var ar = Object.prototype.hasOwnProperty.call(rank, a.t) ? rank[a.t] : 10; var br = Object.prototype.hasOwnProperty.call(rank, b.t) ? rank[b.t] : 10; return ar - br || (a.p - b.p); }); else if (shopTab === 'font') list = FONTS;
     else if (shopTab === 'pet') list = [{id:'',kind:'',n:'없음',p:0}].concat(PETS);
     else list = [{ id: '', v: '', n: '없음', p: 0 }].concat(ITEMS.filter(function (i) { return i.s === shopTab; }));
-    // 이전 커밋 방식: 각 상점 탭에서 무료 상품을 제외한 첫 유료 상품 3개에 입문 가격을 적용합니다.
-    var introPrices = [5, 8, 10], introCount = 0;
-    list = list.map(function (item) {
-      var copy = Object.assign({}, item);
-      if (shopTab !== 'pet' && copy.p > 0 && introCount < introPrices.length) {
-        copy.p = introPrices[introCount];
-        copy.introDeal = true;
-        introCount++;
-      }
-      return copy;
-    });
+    // 입문 할인은 종료. 상품별 정상가를 그대로 사용합니다.
     list.forEach(function (it) {
       var winterReward = shopTab === 'theme' && it.t === 'winter';
       var owned = winterReward ? P.own.indexOf('t_winter') >= 0 : (it.p === 0 || P.own.indexOf(it.id) >= 0), rk = rarity(it, cur);
       var premiumChars = CHARS.filter(function (c) { return !!c.h; }).sort(function (a, b) { if (a.id === 'h6') return 1; if (b.id === 'h6') return -1; return CHARS.indexOf(a) - CHARS.indexOf(b); });
       var premiumIndex = premiumChars.findIndex(function (c) { return c.id === it.id; });
-      var introPrices = [5, 8, 10];
-      var successPrice = shopTab === 'pet' ? (rk === 'rare' ? 5 : rk === 'epic' ? 12 : rk === 'leg' ? 20 : 0) : (shopTab === 'ch' && premiumIndex >= 0 ? (premiumIndex < 3 ? introPrices[premiumIndex] : premiumIndex === premiumChars.length - 1 ? 31 : premiumIndex === 3 ? 6 : premiumIndex === 4 ? 7 : premiumIndex === 5 ? 9 : premiumIndex + 5) : (rk === 'leg' ? 25 : rk === 'epic' ? 8 : 0));
-      var payType = shopTab === 'pet' ? (rk === 'com' ? 'gc' : 'sc') : (successPrice ? 'sc' : cur), payPrice = successPrice || it.p;
+      var successPrice = shopTab === 'pet' ? (rk === 'rare' ? 5 : rk === 'epic' ? 12 : rk === 'leg' ? 20 : 0) : (shopTab === 'ch' && premiumIndex >= 0 ? (premiumIndex === premiumChars.length - 1 ? 31 : premiumIndex === 3 ? 6 : premiumIndex === 4 ? 7 : premiumIndex === 5 ? 9 : premiumIndex + 5) : (rk === 'leg' ? 25 : rk === 'epic' ? 8 : 0));
+      var seasonalHat = shopTab === 'hat' && it.id === 'h_tree';
+      var payType = shopTab === 'pet' ? (rk === 'com' ? 'gc' : 'sc') : (successPrice ? 'sc' : cur), payPrice = seasonalHat ? 25 : (successPrice || it.p);
       var on = shopTab === 'ch' ? P.eq.ch === it.id : shopTab === 'theme' ? (P.eq.theme || 'auto') === it.t : shopTab === 'font' ? (P.eq.font || 'default') === it.f : shopTab === 'pet' ? (P.eq.pet || '') === it.id : P.eq[shopTab] === it.v;
       var card = document.createElement('div'); card.className = 'sc' + (on ? ' on' : '') + (owned && it.p > 0 ? ' owned' : '') + (rk ? ' r-' + rk : '');
       card.appendChild(pvNode(it, shopTab));
       if (rk) card.insertAdjacentHTML('afterbegin', '<span class="rb">' + RLAB[rk] + '</span>');
-      card.insertAdjacentHTML('beforeend', '<div class="sn">' + it.n + (winterReward ? '<span style="display:block;font-size:10px;color:#3577a8;margin-top:3px;font-weight:800">' + (owned ? '🎁 시즌 종료 전 획득한 테마' : '시즌 종료 · 신규 획득 불가') + '</span>' : (shopTab === 'pet' && it.id ? '' : ((it.introDeal || (shopTab === 'ch' && premiumIndex >= 0 && premiumIndex < 3)) ? '<span style="display:block;font-size:10px;color:#b7791f;margin-top:2px">입문 할인</span>' : ''))) + '</div>');
+      card.insertAdjacentHTML('beforeend', '<div class="sn">' + it.n + (winterReward ? '<span style="display:block;font-size:10px;color:#3577a8;margin-top:3px;font-weight:800">' + (owned ? '🎁 시즌 종료 전 획득한 테마' : '시즌 종료 · 신규 획득 불가') + '</span>' : (seasonalHat ? '<span style="display:block;font-size:10px;color:#b7791f;margin-top:2px"><s>40</s> → 시즌 출시가 25 말씀 코인</span>' : '')) + '</div>');
       var b = document.createElement('button');
       b.innerHTML = winterReward && !owned ? '시즌 종료 · 획득 불가' : (on ? (shopTab === 'theme' ? '다시 적용하기' : '사용 중') : owned ? (shopTab === 'theme' ? '적용하기' : '사용하기') : (pend && pend === it.id ? '한 번 더!' : payPrice + (payType === 'sc' ? IC.trophy : (payType === 'gc' ? IC.game : IC.book)))); b.disabled = (on && shopTab !== 'theme') || (winterReward && !owned);
       b.className = (pend && pend === it.id) ? 'conf' : (owned && it.p > 0 ? 'own' : '');
@@ -3800,6 +3801,10 @@ var VIDEOS = {
     });
   }
   document.getElementById('shopBtn').onclick = openShop;
+  var christmasBanner=document.getElementById('christmasLaunchBanner');
+  if(christmasBanner) christmasBanner.onclick=function(){shopTab='hat';openShop();};
+  function paintChristmasSample(id, ch){var el=document.getElementById(id);if(!el)return;var x=el.getContext('2d');x.scale(2,2);drawChar(x,18,38,64,48,ch,'smile',0);drawAcc(x,18,38,64,48,{hat:'tree'},ch);}
+  paintChristmasSample('christmasKoala',chById('c12')); paintChristmasSample('christmasJesus',chById('h6'));
   var petBanner=document.getElementById('petLaunchBanner');
   var petFriends=document.querySelector('.pet-poster-friends');if(petFriends)petFriends.innerHTML=['pet_fox','pet_lamb','pet_bunny','pet_puppy'].map(function(id){return petSvg(id,68)}).join('');
   if(petBanner)petBanner.onclick=function(){shopTab='pet';openShop();};
