@@ -3124,7 +3124,7 @@ var VIDEOS = {
         var nextEq = Object.assign({}, P.eq || {}, d.eq);
         if (JSON.stringify(nextEq) !== JSON.stringify(P.eq || {})) { P.eq = nextEq; changed = true; }
       }
-      if (changed) { normEq(); saveLocal(); applyTheme(); renderAcct(); renderShop(); }
+      if (changed) { normEq(); saveLocal(); applyTheme(); renderChristmasTreeBadge(); renderAcct(); renderShop(); }
     }, function (e) { console.error('[프로필 실시간 동기화 실패]', e); });
   }
   function inc(n) { return db ? firebase.firestore.FieldValue.increment(n) : n; }
@@ -4061,7 +4061,8 @@ var VIDEOS = {
       var state=document.createElement('small');state.textContent=entry.owned?'트리에 놓기':'상점에서 보기';b.appendChild(state);
       b.onclick=function(){
         if(!entry.owned){christmasOpenShop(entry.shop);return;}
-        slots[christmasTreeActiveSlot]={type:entry.type,id:item.id,accessories:{}};
+        var prior=slots[christmasTreeActiveSlot],keepAcc=entry.type==='char'&&prior&&prior.type==='char'&&prior.id===item.id?(prior.accessories||{}):{};
+        slots[christmasTreeActiveSlot]={type:entry.type,id:item.id,accessories:keepAcc};
         P.christmasTree=slots;saveChristmasTree();renderChristmasTreeBadge();renderChristmasTreeEditor();
       };
       options.appendChild(b);
