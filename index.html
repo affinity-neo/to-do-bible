@@ -3799,7 +3799,7 @@ var VIDEOS = {
       b.innerHTML = t[1] + (c ? '<span class="tc">' + c + '</span>' : ''); if (t[0] === shopTab) b.className = 'on';
       b.onclick = function () { shopTab = t[0]; pend = ''; meMsg(''); renderShop(); }; tb.appendChild(b);
     });
-    var INFO = { ch: '영웅·전설 캐릭터는 완료 코인으로 구매해요. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.', theme: '겨울 왕국은 11월 27일 정오에 종료된 시즌 한정 테마예요. 기존에 보유한 경우에만 적용할 수 있어요.', font: '등급에 따라 구매 코인이 달라져요.', pet: '내 캐릭터 곁을 졸졸 따라다니는 전신 반려동물이에요. 말씀 화면과 TO-DO 프로필에서 함께 보여요. 모든 반려동물은 정가로 구매할 수 있어요.', ach: '업적을 달성하면 레벨이 올라요.', rank: '현재 보유한 코인 수를 기준으로 실시간으로 바뀌는 순위예요.' };
+    var INFO = { ch: '영웅·전설 캐릭터는 완료 코인으로 구매해요. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.', theme: '스노위 미드나잇은 크리스마스 트리 모자와 루돌푸를 모두 일반 코인으로 구매하면 무료로 해금돼요. 겨울 왕국은 시즌 종료로 신규 획득할 수 없어요.', font: '등급에 따라 구매 코인이 달라져요.', pet: '내 캐릭터 곁을 졸졸 따라다니는 전신 반려동물이에요. 말씀 화면과 TO-DO 프로필에서 함께 보여요. 모든 반려동물은 정가로 구매할 수 있어요.', ach: '업적을 달성하면 레벨이 올라요.', rank: '현재 보유한 코인 수를 기준으로 실시간으로 바뀌는 순위예요.' };
     var infoEl = document.getElementById('sinfo');
     infoEl.innerHTML = shopTab === 'pet' ? '<div style="margin-top:8px">'+INFO.pet+'</div>' : shopTab === 'theme' ? '<div style="margin:0 0 10px;padding:12px 14px;border:1px solid #d7e2eb;border-radius:12px;background:#f7f9fb;color:#637789;font-size:12px;font-weight:700">❄️ 시즌 종료 · 2026년 11월 27일 정오 이후 신규 획득 불가<br><span style="font-weight:500">기존 보유자만 겨울 왕국 테마를 적용할 수 있어요.</span></div><div style="margin:0 0 10px;color:#5b7f9c;font-size:11px;font-weight:700">WINTER WONDERLAND · 눈 내리는 배경 · 설경 장식 · 반짝이는 눈꽃</div>' + INFO.theme : (INFO[shopTab] || '영웅·전설 등급은 완료 코인으로 구매해요. 예수님은 특별 전설 캐릭터입니다. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.');
     var grid = document.getElementById('sgrid'), board = document.getElementById('sboard'), sc = document.getElementById('scol');
@@ -3815,9 +3815,9 @@ var VIDEOS = {
     else list = [{ id: '', v: '', n: '없음', p: 0 }].concat(ITEMS.filter(function (i) { return i.s === shopTab; }));
     list.forEach(function (it) {
       var winterReward = shopTab === 'theme' && it.t === 'winter';
-      var christmasThemeLocked = shopTab === 'theme' && it.t === 'snowmidnight' && !(P.own.indexOf('h_tree') >= 0 && P.own.indexOf('pet_rudolph') >= 0);
+      var christmasThemeLocked = shopTab === 'theme' && it.t === 'snowmidnight' && !(Array.isArray(P.christmasBought) && P.christmasBought.indexOf('h_tree') >= 0 && P.christmasBought.indexOf('pet_rudolph') >= 0);
       var christmasItem = (shopTab === 'hat' && it.id === 'h_tree') || (shopTab === 'pet' && it.id === 'pet_rudolph');
-      var sunhyeGiftNeedsPurchase = christmasItem && String(user || '').replace(/\\s+/g,'') === '선혜' && P.own.indexOf(it.id) >= 0 && !(Array.isArray(P.christmasBought) && P.christmasBought.indexOf(it.id) >= 0);
+      var sunhyeGiftNeedsPurchase = christmasItem && String(user || '').replace(/\s+/g,'') === '선혜' && P.own.indexOf(it.id) >= 0 && !(Array.isArray(P.christmasBought) && P.christmasBought.indexOf(it.id) >= 0);
       var owned = winterReward ? P.own.indexOf('t_winter') >= 0 : (it.p === 0 || (P.own.indexOf(it.id) >= 0 && !sunhyeGiftNeedsPurchase)), rk = rarity(it, cur);
       var premiumChars = CHARS.filter(function (c) { return !!c.h; }).sort(function (a, b) { if (a.id === 'h6') return 1; if (b.id === 'h6') return -1; return CHARS.indexOf(a) - CHARS.indexOf(b); });
       var premiumIndex = premiumChars.findIndex(function (c) { return c.id === it.id; });
