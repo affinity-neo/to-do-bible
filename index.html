@@ -555,7 +555,7 @@ main{position:relative;z-index:1}
 
 <style id="walkabout-and-pet-sale">
 #bibleWalkabout{position:fixed;right:22px;bottom:24px;z-index:30;width:142px;height:142px;display:none;align-items:flex-end;justify-content:center;pointer-events:none;animation:walkBob 3.6s ease-in-out infinite}
-#bibleWalkabout .walk-char{position:absolute;bottom:0;left:20px;width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 3px 3px #0003)}
+#bibleWalkabout .walk-char{position:absolute;bottom:0;left:-2px;width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 3px 3px #0003)}
 #bibleWalkabout .walk-pet{position:absolute;right:0;top:0;width:78px;height:88px;display:grid;place-items:center;animation:petPeek 2.2s ease-in-out infinite}
 #bibleWalkabout .walk-pet svg{width:78px!important;height:86px!important;filter:drop-shadow(0 3px 2px #0003)}
 @keyframes walkBob{0%,100%{transform:translate(0,0)}18%{transform:translate(-10px,-4px)}36%{transform:translate(-18px,0)}55%{transform:translate(-9px,-5px)}72%{transform:translate(3px,0)}}
@@ -595,11 +595,40 @@ main{position:relative;z-index:1}
 .winter-promo .wp-gift strong{font-size:18px;color:#2d75a9}
 .winter-promo .wp-art{position:absolute;right:8px;bottom:0;font-size:58px;filter:drop-shadow(0 5px 4px #42627a55);z-index:1}
 .winter-promo .wp-art:after{content:"❄";position:absolute;right:50px;top:-30px;font-size:26px;color:#fff;text-shadow:0 0 12px #fff}
+
+<style id="snowmidnight-theme-visible-overrides">
+:root[data-theme="snowmidnight"]{--bg:#14223b;--fg:#f3f6fd;--muted:#c0cde1;--accent:#c4d9f5;--line:#526783;--hl:#2b3e5d;--card:#1c2d49;color-scheme:dark}
+:root[data-theme="snowmidnight"] body{background:#101b31!important;color:#f3f6fd!important;background-image:linear-gradient(180deg,#111c32 0%,#1d304b 65%,#263a52 100%)!important;background-attachment:fixed}
+:root[data-theme="snowmidnight"] body::before{inset:-10vh -4vw 0;opacity:.48;background-image:radial-gradient(2px 2px at 5% 8%,#fff 98%,transparent),radial-gradient(2px 2px at 24% 35%,#fff 98%,transparent),radial-gradient(2px 2px at 42% 16%,#fff 98%,transparent),radial-gradient(2px 2px at 64% 52%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 24%,#fff 98%,transparent);background-size:260px 310px;animation:snowmidnightDrift 14s linear infinite;filter:none}
+:root[data-theme="snowmidnight"] body::after{left:-5vw;right:-5vw;bottom:-8px;height:62px;z-index:0;background:radial-gradient(120px 26px at 8% 100%,#f5f8fc 98%,transparent 100%),radial-gradient(160px 31px at 32% 100%,#edf3fa 98%,transparent 100%),radial-gradient(130px 28px at 62% 100%,#f7f9fd 98%,transparent 100%),radial-gradient(170px 33px at 92% 100%,#eaf1f8 98%,transparent 100%);filter:none}
+@keyframes snowmidnightDrift{from{transform:translateY(-3vh)}to{transform:translateY(12vh)}}
+:root[data-theme="snowmidnight"] main{background:linear-gradient(180deg,#172640ee,#1b2b43e8);border-left:1px solid #ffffff20;border-right:1px solid #ffffff20;box-shadow:0 0 50px #07101f66}
+:root[data-theme="snowmidnight"] h1,:root[data-theme="snowmidnight"] .date{color:#f0f5ff}
+:root[data-theme="snowmidnight"] .player{background:#14223b;color:#f3f6fd;border-color:#526783}
+:root[data-theme="snowmidnight"] .row button{color:#f3f6fd;border-color:#7186a5}
+:root[data-theme="snowmidnight"] #play{background:#c4d9f5;color:#172640}
+:root[data-theme="snowmidnight"] .speed button{color:#e6eefb;border-color:#607797}
+:root[data-theme="snowmidnight"] .speed button.on{background:#c4d9f5;color:#172640}
+:root[data-theme="snowmidnight"] .verse{color:#f3f6fd}
+:root[data-theme="snowmidnight"] .verse sup{color:#d8e6fb}
+:root[data-theme="snowmidnight"] .verse.on{background:#314968}
+:root[data-theme="snowmidnight"] .chnav{border-color:#526783}
+:root[data-theme="snowmidnight"] .chnav a{color:#f3f6fd;border-color:#7186a5}
+:root[data-theme="snowmidnight"] .chnav #chToday{background:#c4d9f5;color:#172640}
+:root[data-theme="snowmidnight"] .shopbtn{background:#223653;color:#f1f6ff;border-color:#5d7597}
+:root[data-theme="snowmidnight"] #snowmidnightTreePage{display:block;margin:4px 0 20px}
+:root[data-theme="snowmidnight"] #snowmidnightTreePage[hidden]{display:none}
+#christmasLaunchBanner .christmas-pet-sample{width:76px;height:73px;display:grid;place-items:end center}
+#christmasLaunchBanner .christmas-pet-sample svg{width:66px!important;height:70px!important;display:block;filter:drop-shadow(0 2px 2px #4d142044)}
+@media(max-width:430px){#christmasLaunchBanner .christmas-pet-sample{width:55px;height:53px}#christmasLaunchBanner .christmas-pet-sample svg{width:49px!important;height:51px!important}}
+@media(prefers-reduced-motion:reduce){:root[data-theme="snowmidnight"] body::before{animation:none}}
+</style>
 </style></head>
 <body>
 <main>
   <header><div class="date" id="date"></div><h1 id="title"></h1><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button id="unifiedTodoOpen" type="button" aria-controls="unifiedTodoPanel" aria-expanded="false" style="display:inline-block;padding:9px 14px;border:0;border-radius:999px;background:var(--hl);color:var(--fg);font:600 .85rem var(--ui);cursor:pointer">To do 쓰러 가기</button></div></header>
-  <button id="christmasLaunchBanner" type="button" aria-label="크리스마스 트리 모자 할인 및 루돌푸 신규 반려동물 보기"><span class="christmas-banner-copy"><strong>🎄 크리스마스 트리 모자 시즌 할인!</strong><b>루돌푸 반려동물 신규 출시 🦌</b><em>12월 24일까지 · 200 일반 코인 <s>600</s></em><span class="christmas-banner-gift">트리 모자 + 루돌푸 모두 구매하면 스노위 미드나잇 테마 무료</span></span><span class="christmas-banner-samples"><span class="christmas-sample"><canvas id="christmasKoala" width="200" height="192"></canvas><small>코알라</small></span><span class="christmas-sample"><canvas id="christmasJesus" width="200" height="192"></canvas><small>예수님</small></span></span></button>
+  <section id="snowmidnightTreePage" hidden aria-label="나만의 크리스마스 트리"><div id="christmasTreeEditor"></div></section>
+  <button id="christmasLaunchBanner" type="button" aria-label="크리스마스 트리 모자 할인 및 루돌푸 신규 반려동물 보기"><span class="christmas-banner-copy"><strong>🎄 크리스마스 트리 모자 시즌 할인!</strong><b>루돌푸 반려동물 신규 출시 🦌</b><em>12월 24일까지 · 100 일반 코인 <s>400</s></em><span class="christmas-banner-gift">🦌 루돌푸 14 완료 코인 · 두 아이템 모두 구매 시 테마 무료</span></span><span class="christmas-banner-samples"><span class="christmas-sample"><canvas id="christmasKoala" width="200" height="192"></canvas><small>코알라</small></span><span class="christmas-sample"><canvas id="christmasJesus" width="200" height="192"></canvas><small>예수님</small></span><span class="christmas-sample"><span id="christmasRudolph" class="christmas-pet-sample"></span><small>루돌푸</small></span></span></button>
 
 
   <div class="player">
@@ -2708,7 +2737,7 @@ var VIDEOS = {
     { id: 'h_party', s: 'hat', v: 'party', n: '고깔모자', p: 33 }, { id: 'h_shep', s: 'hat', v: 'shep', n: '양치기 두건', p: 38 },
     { id: 'h_santa', s: 'hat', v: 'santa', n: '산타 모자', p: 45 }, { id: 'h_halo', s: 'hat', v: 'halo', n: '천사 링', p: 55 },
     { id: 'h_crown', s: 'hat', v: 'crown', n: '왕관', p: 80 },
-    { id: 'h_tree', s: 'hat', v: 'tree', n: '크리스마스 트리 모자', p: 600 },
+    { id: 'h_tree', s: 'hat', v: 'tree', n: '크리스마스 트리 모자', p: 400 },
     { id: 'f_mask', s: 'face', v: 'mask', n: '마스크', p: 14 }, { id: 'f_glasses', s: 'face', v: 'glasses', n: '동그란 안경', p: 18 },
     { id: 'f_stache', s: 'face', v: 'stache', n: '콧수염', p: 24 }, { id: 'f_white_stache', s: 'face', v: 'white_stache', n: '흰 콧수염', p: 28 }, { id: 'f_shades', s: 'face', v: 'shades', n: '선글라스', p: 31 },
     { id: 'n_scarf', s: 'neck', v: 'scarf', n: '빨간 목도리', p: 16 },
@@ -2786,6 +2815,8 @@ var VIDEOS = {
     var e = (P && P.eq) || {}, t = e.theme || 'auto', r = document.documentElement, F = fontBy(e.font);
     if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
     r.style.setProperty('--ff', F.ff); r.style.setProperty('--ui', F.ui);
+    var treePage = document.getElementById('snowmidnightTreePage');
+    if (treePage) { treePage.hidden = t !== 'snowmidnight'; if (!treePage.hidden && typeof renderChristmasTreeEditor === 'function') renderChristmasTreeEditor(); }
     try { localStorage.setItem('affinity-season-theme', t); } catch (ignore) {}
   }
   function chById(id) { if (typeof id === 'number') id = 'c' + id; for (var i = 0; i < CHARS.length; i++) if (CHARS[i].id === id) return CHARS[i]; return CHARS[0]; }
@@ -3945,7 +3976,6 @@ var VIDEOS = {
     var INFO = { ch: '영웅·전설 캐릭터는 완료 코인으로 구매해요. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.', theme: '스노위 미드나잇은 크리스마스 트리 모자와 루돌푸를 모두 일반 코인으로 구매하면 무료로 해금돼요. 겨울 왕국은 시즌 종료로 신규 획득할 수 없어요.', font: '등급에 따라 구매 코인이 달라져요.', pet: '내 캐릭터 곁을 졸졸 따라다니는 전신 반려동물이에요. 말씀 화면과 TO-DO 프로필에서 함께 보여요. 모든 반려동물은 정가로 구매할 수 있어요.', ach: '업적을 달성하면 레벨이 올라요.', rank: '현재 보유한 코인 수를 기준으로 실시간으로 바뀌는 순위예요.' };
     var infoEl = document.getElementById('sinfo');
     infoEl.innerHTML = shopTab === 'pet' ? '<div style="margin-top:8px">'+INFO.pet+'</div>' : shopTab === 'theme' ? '<div style="margin:0 0 10px;padding:12px 14px;border:1px solid #435979;border-radius:12px;background:#182744;color:#edf3ff;font-size:12px;font-weight:700">❄️ SNOWY MIDNIGHT<br><span style="font-weight:500">두 아이템을 모두 직접 구매하면 테마와 나만의 크리스마스 트리 꾸미기가 무료로 열려요.</span></div>' + INFO.theme : (INFO[shopTab] || '영웅·전설 등급은 완료 코인으로 구매해요. 예수님은 특별 전설 캐릭터입니다. 서로 다른 게임 3종을 성공할 때마다 완료 코인 1개를 받아요.');
-    if (shopTab === 'theme') { var treeEditor = document.createElement('section'); treeEditor.id = 'christmasTreeEditor'; infoEl.appendChild(treeEditor); renderChristmasTreeEditor(); }
     var grid = document.getElementById('sgrid'), board = document.getElementById('sboard'), sc = document.getElementById('scol');
     if (shopTab === 'rank' || shopTab === 'ach') { sc.hidden = true; grid.hidden = true; board.hidden = false; if (shopTab === 'rank') renderBoard(); else renderAch(); return; }
     var cc = tabCount(shopTab), pc = cc[1] ? Math.round(cc[0] / cc[1] * 100) : 0, full = cc[1] > 0 && cc[0] >= cc[1];
@@ -3956,7 +3986,7 @@ var VIDEOS = {
     if (shopTab === 'ch') list = CHARS.filter(function (c) { return !c.h; }).concat(CHARS.filter(function (c) { return c.h; }).sort(function (a, b) { return a.p - b.p; }));
     else if (shopTab === 'theme') list = THEMES.slice().sort(function (a, b) { var rank = { winter: 0, auto: 1, light: 2, dark: 3 }; var ar = Object.prototype.hasOwnProperty.call(rank, a.t) ? rank[a.t] : 10; var br = Object.prototype.hasOwnProperty.call(rank, b.t) ? rank[b.t] : 10; return ar - br || (a.p - b.p); }); else if (shopTab === 'font') list = FONTS;
     else if (shopTab === 'pet') list = [{id:'',kind:'',n:'없음',p:0}].concat(PETS);
-    else list = [{ id: '', v: '', n: '없음', p: 0 }].concat(ITEMS.filter(function (i) { return i.s === shopTab; }));
+    else list = [{ id: '', v: '', n: '없음', p: 0 }].concat(slotItems(shopTab));
     list.forEach(function (it) {
       var winterReward = shopTab === 'theme' && it.t === 'winter';
       var christmasThemeLocked = shopTab === 'theme' && it.t === 'snowmidnight' && !(Array.isArray(P.christmasBought) && P.christmasBought.indexOf('h_tree') >= 0 && P.christmasBought.indexOf('pet_rudolph') >= 0);
@@ -3968,12 +3998,12 @@ var VIDEOS = {
       var successPrice = shopTab === 'pet' ? (rk === 'rare' ? 5 : rk === 'epic' ? 12 : rk === 'leg' ? 20 : 0) : (shopTab === 'ch' && premiumIndex >= 3 ? (premiumIndex === premiumChars.length - 1 ? 31 : premiumIndex === 3 ? 6 : premiumIndex === 4 ? 7 : premiumIndex === 5 ? 9 : premiumIndex + 5) : (rk === 'leg' ? 25 : rk === 'epic' ? 8 : 0));
       var seasonalHat = shopTab === 'hat' && it.id === 'h_tree';
       var rudolphPet = shopTab === 'pet' && it.id === 'pet_rudolph';
-      var payType = seasonalHat || rudolphPet ? 'gc' : (shopTab === 'pet' ? (rk === 'com' ? 'gc' : 'sc') : (successPrice ? 'sc' : cur)), payPrice = seasonalHat ? 200 : (rudolphPet ? 150 : (successPrice || it.p));
+      var payType = seasonalHat ? 'gc' : rudolphPet ? 'sc' : (shopTab === 'pet' ? (rk === 'com' ? 'gc' : 'sc') : (successPrice ? 'sc' : cur)), payPrice = seasonalHat ? 100 : (rudolphPet ? 14 : (successPrice || it.p));
       var on = shopTab === 'ch' ? P.eq.ch === it.id : shopTab === 'theme' ? (P.eq.theme || 'auto') === it.t : shopTab === 'font' ? (P.eq.font || 'default') === it.f : shopTab === 'pet' ? (P.eq.pet || '') === it.id : P.eq[shopTab] === it.v;
       var card = document.createElement('div'); card.className = 'sc' + (on ? ' on' : '') + (owned && it.p > 0 ? ' owned' : '') + (rk ? ' r-' + rk : '');
       card.appendChild(pvNode(it, shopTab));
       if (rk) card.insertAdjacentHTML('afterbegin', '<span class="rb">' + RLAB[rk] + '</span>');
-      card.insertAdjacentHTML('beforeend', '<div class="sn">' + it.n + (winterReward ? '<span style="display:block;font-size:10px;color:#3577a8;margin-top:3px;font-weight:800">' + (owned ? '🎁 시즌 종료 전 획득한 테마' : '시즌 종료 · 신규 획득 불가') + '</span>' : (seasonalHat ? '<span style="display:block;font-size:10px;color:#b7791f;margin-top:2px"><s>600</s> → 크리스마스 특가 200 일반 코인</span>' : (it.t === 'snowmidnight' ? '<span style="display:block;font-size:10px;color:#9bb9e8;margin-top:3px;font-weight:800">🎁 트리 모자 + 루돌푸 모두 구매 시 무료 해금</span>' : ''))) + '</div>');
+      card.insertAdjacentHTML('beforeend', '<div class="sn">' + it.n + (winterReward ? '<span style="display:block;font-size:10px;color:#3577a8;margin-top:3px;font-weight:800">' + (owned ? '🎁 시즌 종료 전 획득한 테마' : '시즌 종료 · 신규 획득 불가') + '</span>' : (seasonalHat ? '<span style="display:block;font-size:10px;color:#b7791f;margin-top:2px"><s>400</s> → 크리스마스 특가 100 일반 코인</span>' : (it.t === 'snowmidnight' ? '<span style="display:block;font-size:10px;color:#9bb9e8;margin-top:3px;font-weight:800">🎁 트리 모자 + 루돌푸 모두 구매 시 무료 해금</span>' : ''))) + '</div>');
       var b = document.createElement('button');
       b.innerHTML = winterReward && !owned ? '시즌 종료 · 획득 불가' : christmasThemeLocked ? '두 아이템 구매 후 해금' : (on ? (shopTab === 'theme' ? '다시 적용하기' : '사용 중') : owned ? (shopTab === 'theme' ? '적용하기' : '사용하기') : (pend && pend === it.id ? '한 번 더!' : payPrice + (payType === 'sc' ? IC.trophy : (payType === 'gc' ? IC.game : IC.book)))); b.disabled = (on && shopTab !== 'theme') || (winterReward && !owned) || christmasThemeLocked;
       b.className = (pend && pend === it.id) ? 'conf' : (owned && it.p > 0 ? 'own' : '');
@@ -4000,7 +4030,7 @@ var VIDEOS = {
   var christmasBanner=document.getElementById('christmasLaunchBanner');
   if(christmasBanner) christmasBanner.onclick=function(){shopTab='hat';openShop();};
   function paintChristmasSample(id, ch){var el=document.getElementById(id);if(!el)return;var x=el.getContext('2d');x.scale(2,2);drawChar(x,18,38,64,48,ch,'smile',0);drawAcc(x,18,38,64,48,{hat:'tree'},ch);}
-  paintChristmasSample('christmasKoala',chById('c12')); paintChristmasSample('christmasJesus',chById('h6'));
+  paintChristmasSample('christmasKoala',chById('c12')); paintChristmasSample('christmasJesus',chById('h6')); var rudolphSample=document.getElementById('christmasRudolph');if(rudolphSample)rudolphSample.innerHTML=petSvg('pet_rudolph',68);
   var petBanner=document.getElementById('petLaunchBanner');
   var petFriends=document.querySelector('.pet-poster-friends');if(petFriends)petFriends.innerHTML=['pet_fox','pet_lamb','pet_bunny','pet_puppy'].map(function(id){return petSvg(id,68)}).join('');
   if(petBanner)petBanner.onclick=function(){shopTab='pet';openShop();};
