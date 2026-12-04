@@ -123,7 +123,17 @@ body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:0
 .av.l.has-buddy .av-pet svg{width:56px!important;height:60px!important}
 @media(max-width:430px){.av.l.has-buddy .av-pet{width:50px!important;height:54px!important}.av.l.has-buddy .av-pet svg{width:50px!important;height:54px!important}}
 </style>
-</style></head><body>
+</style>
+<style id="todo-profile-pet-final-size">
+/* 프로필 동행 반려동물은 캐릭터보다 작게 표시 */
+.av.l.has-buddy .av-pet{width:40px!important;height:44px!important;right:5px!important}
+.av.l.has-buddy .av-pet svg{width:40px!important;height:44px!important}
+@media(max-width:430px){
+ .av.l.has-buddy .av-pet{width:34px!important;height:38px!important;right:4px!important}
+ .av.l.has-buddy .av-pet svg{width:34px!important;height:38px!important}
+}
+</style>
+</head><body>
 <div id="app"></div><div id="md"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-auth-compat.min.js"></script>
@@ -436,9 +446,8 @@ function vHome(){const isCrew=typeof S.view==='string'&&S.view.startsWith('crew:
  const dl=new Date(S.date+'T00:00:00'),dlab=(dl.getMonth()+1)+'월 '+dl.getDate()+'일 '+'일월화수목금토'[dl.getDay()]+'요일';
  const tm=S.timer?Math.max(0,Math.ceil((S.timer.end-Date.now())/1000)):0;
  return `<div class="top"><div class="chips">${[ME.uid,...D.follows].filter(i=>i===ME.uid||US[i]).map(i=>{const u=i===ME.uid?D:US[i],on=!isCrew&&(mine?i===ME.uid:i===S.view);return `<button class="chip${on?' on':''}" onclick="S.view=${i===ME.uid?'null':"'"+i+"'"};S.add=null;render()">${avt(u)}${esc(u.name)}</button>`}).join('')}${S.crews.filter(c=>(c.members||[]).includes(ME.uid)).map(c=>`<button class="chip${isCrew&&S.view==='crew:'+c.id?' on':''}" onclick="S.view='crew:${c.id}';S.add=null;render()">👥 ${esc(c.name)}</button>`).join('')}</div><div class="row" style="gap:6px;flex:none"><button class="coin" onclick="if(window.parent!==window){window.parent.postMessage({type:'todo-bible-close'},location.origin)}else{location.href='https://affinity-neo.github.io/to-do-bible/'}">${ic('coin')}코인 ${D.coins} · 완료 코인 ${D.completeCoins||0}</button></div></div>
- <div class="mu" style="font-size:12px;margin:8px 0 14px;padding:0 4px">할 일 하나 체크하면 코인 +1 · 오늘 할 일을 모두 완료하면 완료 코인 +1</div>
  ${S.timer?`<div class="tb row sp"><span class="row">${ic('clock')}${esc(S.timer.txt)}</span><b id="tt">${String(Math.floor(tm/60)).padStart(2,'0')}:${String(tm%60).padStart(2,'0')}</b><button class="mu" onclick="S.timer=null;render()">끄기</button></div>`:''}
- <div class="cols"><div><div class="row">${avt(X,1)}<div><div class="b" style="font-size:17px">${esc(X.name)}</div><div class="mu" style="font-size:12px">${esc(X.bio)||'프로필에서 자기소개를 입력해보세요'}</div></div></div>
+ <div class="cols"><div><div class="row">${avt(X,1)}<div><div class="b" style="font-size:17px">${esc(X.name)}</div>${String(X.bio||'').trim()?`<div class="mu" style="font-size:12px">${esc(X.bio)}</div>`:'' }</div></div>
  ${dd?`<div class="row mu" style="margin-top:12px;font-size:12px">${ic('flag','width:14px;height:14px')}${esc(dd.name)} ${dd.n>0?'D-'+dd.n:dd.n==0?'D-DAY':'D+'+-dd.n}</div>`:''}
  <div class="row sp" style="margin-top:20px"><div class="b" style="font-size:17px">${y}년 ${m+1}월</div><div class="row"><button class="ib" onclick="S.cm=new Date(${y},${m-1},1);render()">${ic('l','width:16px')}</button><button class="ib" onclick="S.cm=new Date(${y},${m+1},1);render()">${ic('r','width:16px')}</button></div></div>
  <div class="cal">${'일월화수목금토'.split('').map(d=>`<div class="h">${d}</div>`).join('')}${cells}</div></div>
