@@ -4009,7 +4009,7 @@ var VIDEOS = {
   }
   function christmasTreeCatalog(kind) {
     if(kind==='char') return CHARS.map(function(it){return {type:'char',item:it,owned:it.id==='c0'||P.own.indexOf(it.id)>=0,shop:'ch'};});
-    if(kind==='pet') return PETS.map(function(it){return {type:'pet',item:it,owned:P.own.indexOf(it.id)>=0,shop:'pet'};});
+    if(kind==='pet') return PETS.map(function(it){return {type:'pet',item:it,owned:it.id==='pet_lamb'||P.own.indexOf(it.id)>=0,shop:'pet'};});
     return ITEMS.map(function(it){return {type:'item',item:it,owned:P.own.indexOf(it.id)>=0,shop:it.s};});
   }
   function christmasTreeSlots() {
