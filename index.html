@@ -704,33 +704,84 @@ main{position:relative;z-index:1}
 </style>
 
 <style id="snowmidnight-layout-repair">
-/* 트리는 겨울왕국 테마에서 화면에 고정하고, 페이지 끝에 불필요한 높이를 만들지 않습니다. */
+/* 2026-12-04 이전 정상 트리의 원본 본체/전구/장식 스타일 복구 */
 :root[data-theme="snowmidnight"] #snowmidnightTreePage{
-  display:block!important;position:fixed!important;
-  left:max(8px,calc((100vw - 640px)/2 - 17px))!important;
-  bottom:18px!important;width:340px!important;height:455px!important;
-  margin:0!important;z-index:35!important;pointer-events:none!important;
+  position:fixed!important;
+  left:max(8px,calc((100vw - 640px)/2 - 272px))!important;
+  bottom:18px!important;
+  width:260px!important;height:345px!important;
+  z-index:35!important;pointer-events:none!important;
 }
 :root[data-theme="snowmidnight"] #snowmidnightTreePage[hidden]{display:none!important}
-#snowmidnightTreeTrigger{display:block!important;width:100%!important;height:100%!important;pointer-events:auto!important}
-/* 트리 아래쪽의 둥근 눈 언덕은 제거하고 고정된 하단 눈 바닥만 유지합니다. */
+#snowmidnightTreeTrigger{position:relative!important;width:100%!important;height:100%!important;pointer-events:none!important}
+.ctree-decor-sky{position:absolute!important;inset:0!important;pointer-events:none!important}
+.ctree-pine{
+  position:absolute!important;left:6%!important;top:7%!important;width:88%!important;height:79%!important;
+  filter:drop-shadow(0 5px 3px #08152866)!important;
+}
+.ctree-pine:before{
+  content:""!important;position:absolute!important;inset:0!important;
+  background:linear-gradient(90deg,#08713b 0%,#11a84b 38%,#20c568 52%,#08783f 100%)!important;
+  clip-path:polygon(50% 0,100% 100%,0 100%)!important;
+}
+.ctree-pine i{
+  position:absolute!important;left:50%!important;transform:translateX(-50%)!important;height:29%!important;
+  background:linear-gradient(90deg,#08713b,#14ad4e 48%,#08783f)!important;
+  clip-path:polygon(50% 0,100% 100%,0 100%)!important;border-bottom:2px solid #39d879!important;
+}
+.ctree-pine i:nth-child(1){top:12%!important;width:52%!important}
+.ctree-pine i:nth-child(2){top:31%!important;width:72%!important}
+.ctree-pine i:nth-child(3){top:51%!important;width:88%!important}
+.ctree-pine i:nth-child(4){top:70%!important;width:100%!important}
+.ctree-top-star{
+  position:absolute!important;z-index:3!important;left:calc(50% - 9px)!important;top:3%!important;
+  font-size:23px!important;line-height:1!important;color:#ffd84e!important;text-shadow:0 0 5px #fff0a7!important;
+}
+.ctree-tree-lights{
+  position:absolute!important;z-index:2!important;left:23%!important;top:43%!important;width:54%!important;height:21%!important;
+  border-top:2px solid #ffcf45!important;border-radius:50%!important;transform:rotate(3deg)!important;
+  filter:drop-shadow(0 0 3px #ffe36f)!important;
+}
+.ctree-tree-lights:after{
+  content:""!important;position:absolute!important;left:-8%!important;top:30px!important;width:116%!important;height:48px!important;
+  border-top:2px solid #ffcf45!important;border-radius:50%!important;
+  background:radial-gradient(circle at 8% 14%,#ffef8a 0 2px,transparent 3px),radial-gradient(circle at 31% 33%,#ff5c62 0 3px,transparent 4px),radial-gradient(circle at 56% 38%,#77e6f0 0 3px,transparent 4px),radial-gradient(circle at 82% 27%,#ffe47c 0 3px,transparent 4px)!important;
+}
+/* 트리 자체의 둥근 눈 언덕은 제거. 화면 아래 고정된 직선형 눈 바닥만 사용 */
 #snowmidnightTreePage .ctree-ground{display:none!important}
 :root[data-theme="snowmidnight"] body::after{
-  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
-  height:74px!important;z-index:0!important;border-radius:0!important;
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;height:74px!important;
+  z-index:0!important;border-radius:0!important;
   background:linear-gradient(to bottom,transparent 0%,#fafdff 12%,#fafdff 100%)!important;
   filter:none!important;pointer-events:none!important;
 }
-/* 말씀 재생 컨트롤 뒤의 남색 패널을 투명하게 처리합니다. */
+.ctree-ornament-hit{
+  position:absolute!important;z-index:5!important;transform:translate(-50%,-50%)!important;
+  width:62px!important;min-width:62px!important;height:62px!important;min-height:62px!important;max-width:62px!important;
+  padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  display:grid!important;place-items:center!important;pointer-events:auto!important;cursor:pointer!important;overflow:visible!important;
+}
+.ctree-ornament-hit canvas{display:block!important;width:58px!important;height:58px!important;object-fit:contain!important;object-position:center!important;filter:drop-shadow(0 2px 1px #07152855)!important}
+.ctree-ornament-hit svg{display:block!important;width:58px!important;height:58px!important;object-fit:contain!important;overflow:visible!important;filter:drop-shadow(0 2px 1px #07152855)!important}
+.ctree-ornament-hit:hover{transform:translate(-50%,-50%) scale(1.08)!important}
+.ctree-add-mark{
+  display:grid!important;place-items:center!important;width:25px!important;height:25px!important;border-radius:50%!important;
+  border:1px dashed #fff1a7!important;color:#fff7cb!important;background:#078944aa!important;
+  font:700 17px/1 'Noto Sans KR',sans-serif!important;box-shadow:0 1px 4px #07152855!important;
+}
+/* 화면이 좁아져 본문과 겹칠 때는 트리를 작게, 본문은 항상 위에 표시 */
+@media(max-width:1100px){
+  :root[data-theme="snowmidnight"] #snowmidnightTreePage{left:8px!important;width:174px!important;height:232px!important}
+}
+@media(max-width:760px){
+  :root[data-theme="snowmidnight"] #snowmidnightTreePage{left:4px!important;bottom:12px!important;width:132px!important;height:176px!important}
+  .ctree-ornament-hit{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;max-width:38px!important}
+  .ctree-ornament-hit canvas,.ctree-ornament-hit svg{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important}
+}
 :root[data-theme="snowmidnight"] .player,
 :root[data-theme="snowmidnight"] .player .row{
   background:transparent!important;border:0!important;box-shadow:none!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-}
-@media(max-width:760px){
-  :root[data-theme="snowmidnight"] #snowmidnightTreePage{
-    left:8px!important;bottom:12px!important;width:250px!important;height:342px!important;
-  }
 }
 </style>
 </head>
