@@ -3058,7 +3058,7 @@ var VIDEOS = {
     return true;
   }
   function restoreJiyunBalancesOnce(cloudData) {
-    if (!P || String(user || '').replace(/\\s+/g, '') !== '지윤') return false;
+    if (!P || String(user || '').replace(/\s+/g, '') !== '지윤') return false;
     var marker='jiyun_lost_balance_recovery_221_5_47_20261204_v1';
     P.gr=Array.isArray(P.gr)?P.gr:[];
     var localDone=P.gr.indexOf(marker)>=0;
