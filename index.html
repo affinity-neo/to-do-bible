@@ -707,9 +707,9 @@ main{position:relative;z-index:1}
 /* 2026-12-04 이전 정상 트리의 원본 본체/전구/장식 스타일 복구 */
 :root[data-theme="snowmidnight"] #snowmidnightTreePage{
   position:fixed!important;
-  left:max(8px,calc((100vw - 640px)/2 - 272px))!important;
+  left:max(8px,calc((100vw - 640px)/2 - 348px))!important;
   bottom:18px!important;
-  width:260px!important;height:345px!important;
+  width:330px!important;height:438px!important;
   z-index:35!important;pointer-events:none!important;
 }
 :root[data-theme="snowmidnight"] #snowmidnightTreePage[hidden]{display:none!important}
@@ -770,11 +770,11 @@ main{position:relative;z-index:1}
   font:700 17px/1 'Noto Sans KR',sans-serif!important;box-shadow:0 1px 4px #07152855!important;
 }
 /* 화면이 좁아져 본문과 겹칠 때는 트리를 작게, 본문은 항상 위에 표시 */
-@media(max-width:1100px){
-  :root[data-theme="snowmidnight"] #snowmidnightTreePage{left:8px!important;width:174px!important;height:232px!important}
+@media(max-width:1100px) and (min-width:761px){
+  :root[data-theme="snowmidnight"] #snowmidnightTreePage{left:6px!important;width:194px!important;height:258px!important}
 }
 @media(max-width:760px){
-  :root[data-theme="snowmidnight"] #snowmidnightTreePage{left:4px!important;bottom:12px!important;width:132px!important;height:176px!important}
+  :root[data-theme="snowmidnight"] #snowmidnightTreePage{left:2px!important;bottom:12px!important;width:148px!important;height:197px!important}
   .ctree-ornament-hit{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;max-width:38px!important}
   .ctree-ornament-hit canvas,.ctree-ornament-hit svg{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important}
 }
