@@ -2992,6 +2992,7 @@ var VIDEOS = {
         var merged = local.concat(d[k].filter(function(v){ return local.indexOf(v) < 0; }));
         if (merged.length !== local.length) { P[k] = merged; changed = true; }
       });
+      if (Array.isArray(d.christmasTree) && JSON.stringify(d.christmasTree) !== JSON.stringify(P.christmasTree || [])) { P.christmasTree = d.christmasTree; changed = true; }
       if (Array.isArray(d.sunhyeLegacyOwnBackup) && (!Array.isArray(P.sunhyeLegacyOwnBackup) || !P.sunhyeLegacyOwnBackup.length)) {
         P.sunhyeLegacyOwnBackup = d.sunhyeLegacyOwnBackup.slice(); changed = true;
       }
