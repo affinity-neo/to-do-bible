@@ -3331,9 +3331,36 @@ var VIDEOS = {
     saveLocal();
   }
   function grantSunhyeRestoredPurchasesOnce() {
-    if(!P || String(user||'').replace(/\s+/g,'')!=='선혜')return false;
-    var marker='sunhye_restore_theme_fonts_20261125_v1';P.gr=Array.isArray(P.gr)?P.gr:[];if(P.gr.indexOf(marker)>=0)return false;
-    P.own=Array.isArray(P.own)?P.own:[];['t_parch','f_gaegu','f_melody'].forEach(function(id){if(P.own.indexOf(id)<0)P.own.push(id);});P.gr.push(marker);saveLocal();if(db&&user)cloud({own:P.own,gr:union(marker)});return true;
+    if (!P || String(user || '').replace(/\s+/g, '') !== '선혜') return false;
+    // 선혜 계정에서 대화와 과거 지급 커밋으로 확인된 소유 아이템을
+    // 지급 마커 유무와 관계없이 매 로그인 시 누락분만 복구합니다.
+    // 시즌 종료된 겨울 왕국은 기존 보유자 권리이므로 재구매 없이 복구합니다.
+    var marker = 'sunhye_full_inventory_repair_20261208_v1';
+    var ids = ['t_winter', 't_parch', 'f_gaegu', 'f_melody', 'pet_lamb', 'pet_fox',
+      'h_santa', 'h_tree', 'pet_rudolph', 'h2', 'f_white_stache'];
+    var chars = ['c1', 'h0', 'h2'];
+    P.gr = Array.isArray(P.gr) ? P.gr : [];
+    P.own = Array.isArray(P.own) ? P.own : [];
+    P.sunhyeOwnedChars = Array.isArray(P.sunhyeOwnedChars) ? P.sunhyeOwnedChars : ['c0'];
+    var changed = false;
+    ids.forEach(function(id) {
+      if (P.own.indexOf(id) < 0) { P.own.push(id); changed = true; }
+    });
+    chars.forEach(function(id) {
+      if (P.own.indexOf(id) < 0) { P.own.push(id); changed = true; }
+      if (P.sunhyeOwnedChars.indexOf(id) < 0) { P.sunhyeOwnedChars.push(id); changed = true; }
+    });
+    if (P.sunhyeOwnedChars.indexOf('c0') < 0) { P.sunhyeOwnedChars.unshift('c0'); changed = true; }
+    if (P.gr.indexOf(marker) < 0) { P.gr.push(marker); changed = true; }
+    if (changed) {
+      saveLocal();
+      if (db && user) cloud({
+        own: firebase.firestore.FieldValue.arrayUnion.apply(null, ids.concat(chars)),
+        sunhyeOwnedChars: firebase.firestore.FieldValue.arrayUnion.apply(null, ['c0'].concat(chars)),
+        gr: union(marker)
+      });
+    }
+    return changed;
   }
   function grantSunhyeLambAndSantaOnce() {
     if (!P || String(user || '').replace(/\s+/g, '') !== '선혜') return false;
