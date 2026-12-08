@@ -3387,7 +3387,7 @@ var VIDEOS = {
     return changed;
   }
   function grantSunhyeChristmasItemsOnce() {
-    if (!P || String(user || '').replace(/\s+/g, '') !== '선혜') return false;
+    if (!P || !isSunhyeAccount()) return false;
     var marker = 'sunhye_christmas_collection_20261204_v1';
     P.gr = Array.isArray(P.gr) ? P.gr : []; P.own = Array.isArray(P.own) ? P.own : [];
     var ids = ['h_tree','pet_rudolph','h2','f_white_stache'], changed = false;
