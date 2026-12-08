@@ -3331,7 +3331,7 @@ var VIDEOS = {
     saveLocal();
   }
   function grantSunhyeRestoredPurchasesOnce() {
-    if (!P || String(user || '').replace(/\s+/g, '') !== '선혜') return false;
+    if (!P || !['선혜', '최선혜'].includes(String(user || '').replace(/\s+/g, ''))) return false;
     // 선혜 계정에서 대화와 과거 지급 커밋으로 확인된 소유 아이템을
     // 지급 마커 유무와 관계없이 매 로그인 시 누락분만 복구합니다.
     // 시즌 종료된 겨울 왕국은 기존 보유자 권리이므로 재구매 없이 복구합니다.
