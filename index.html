@@ -3192,11 +3192,12 @@ var VIDEOS = {
   function grantNamedCharacterOwnershipOnce() {
     if (!P) return false;
     var who = String(user || '').replace(/\s+/g, '');
-    var marker = who === '지민' ? 'jimin_rabbit_character_grant_20261125_v1' : who === '선혜' ? 'sunhye_rabbit_david_character_grant_20261125_v1' : who === '지윤' ? 'jiyun_ruth_character_grant_20261125_v1' : '';
+    var sunhye = isSunhyeAccount();
+    var marker = who === '지민' ? 'jimin_rabbit_character_grant_20261125_v1' : sunhye ? 'sunhye_rabbit_david_character_grant_20261125_v1' : who === '지윤' ? 'jiyun_ruth_character_grant_20261125_v1' : '';
     if (!marker) return false;
     P.gr = Array.isArray(P.gr) ? P.gr : [];
     P.own = Array.isArray(P.own) ? P.own : [];
-    var ids = who === '지민' ? ['c1'] : who === '선혜' ? ['c1','h0','h2'] : ['h3'];
+    var ids = who === '지민' ? ['c1'] : sunhye ? ['c1','h0','h2'] : ['h3'];
     var changed = false;
     // 지급 마커가 이미 있어도 보유 목록에서 빠졌다면 다시 복구합니다.
     ids.forEach(function(id) { if (P.own.indexOf(id) < 0) { P.own.push(id); changed = true; } });
@@ -3252,7 +3253,7 @@ var VIDEOS = {
   var SUNHYE_WORD_GIFT_MARKER = 'word_coin_gift_sunhye_20261029_v1';
   function grantSunhyeWordCoinsOnce() {
     var account = String(user || '').replace(/\\s+/g, '');
-    if (account !== '선혜' && account !== '최선혜') return;
+    if (!isSunhyeAccount()) return;
     P.gr = Array.isArray(P.gr) ? P.gr : [];
     if (P.gr.indexOf(SUNHYE_WORD_GIFT_MARKER) >= 0) return;
     P.wc = Number(P.wc || 0) + 8;
@@ -3330,8 +3331,14 @@ var VIDEOS = {
     if (P.gr.indexOf(SC_FIX_MARKER) < 0) P.gr.push(SC_FIX_MARKER);
     saveLocal();
   }
+  function isSunhyeAccount() {
+    var account = String(user || '').replace(/\s+/g, '');
+    var email = String(authUser && authUser.email || '').trim().toLowerCase();
+    // 기존 로그인에서도 이 이메일 접두사를 '선혜' 계정으로 연결합니다.
+    return account === '선혜' || email.indexOf('affinityuniverse.neo@') === 0;
+  }
   function grantSunhyeRestoredPurchasesOnce() {
-    if (!P || !['선혜', '최선혜'].includes(String(user || '').replace(/\s+/g, ''))) return false;
+    if (!P || !isSunhyeAccount()) return false;
     // 선혜 계정에서 대화와 과거 지급 커밋으로 확인된 소유 아이템을
     // 지급 마커 유무와 관계없이 매 로그인 시 누락분만 복구합니다.
     // 시즌 종료된 겨울 왕국은 기존 보유자 권리이므로 재구매 없이 복구합니다.
@@ -3363,7 +3370,7 @@ var VIDEOS = {
     return changed;
   }
   function grantSunhyeLambAndSantaOnce() {
-    if (!P || String(user || '').replace(/\s+/g, '') !== '선혜') return false;
+    if (!P || !isSunhyeAccount()) return false;
     var marker = 'sunhye_lamb_santa_gift_20261130_v1';
     P.gr = Array.isArray(P.gr) ? P.gr : [];
     P.own = Array.isArray(P.own) ? P.own : [];
@@ -3450,7 +3457,7 @@ var VIDEOS = {
         grantSunhyeWordCoinsOnce();
         grantJiminGiftOnce();
         saveLocal();
-        var hydratePayload = { wc: P.wc, wtot: P.wtot, tot: P.tot, own: P.own, eq: P.eq, wk: P.wk, gr: P.gr, stat: P.stat, ach: P.ach, coinSyncRepairV1: true }; var hydrateWho = String(user || '').replace(/\s+/g,''); if (db && hydrateWho !== '선혜' && hydrateWho !== '최선혜' && hydrateWho !== '최선희' && P.own.length) hydratePayload.own = firebase.firestore.FieldValue.arrayUnion.apply(null,P.own); if (hydrateWho === '선혜') { hydratePayload.sunhyeOwnedChars = P.sunhyeOwnedChars || ['c0']; hydratePayload.sunhyeLegacyOwnBackup = P.sunhyeLegacyOwnBackup || []; }
+        var hydratePayload = { wc: P.wc, wtot: P.wtot, tot: P.tot, own: P.own, eq: P.eq, wk: P.wk, gr: P.gr, stat: P.stat, ach: P.ach, coinSyncRepairV1: true }; var hydrateWho = String(user || '').replace(/\s+/g,''); if (db && hydrateWho !== '선혜' && hydrateWho !== '최선혜' && hydrateWho !== '최선희' && P.own.length) hydratePayload.own = firebase.firestore.FieldValue.arrayUnion.apply(null,P.own); if (isSunhyeAccount()) { hydratePayload.sunhyeOwnedChars = P.sunhyeOwnedChars || ['c0']; hydratePayload.sunhyeLegacyOwnBackup = P.sunhyeLegacyOwnBackup || []; }
         if (repairedCoinBalance) { hydratePayload.gc=P.gc; hydratePayload.coins=P.gc; hydratePayload.sc=P.sc; hydratePayload.completeCoins=P.sc; }
         ref.set(hydratePayload, { merge: true }).then(function () { watchProfile(ref); }).catch(function () { watchProfile(ref); });
       } else {
