@@ -3483,7 +3483,7 @@ var VIDEOS = {
         grantSunhyeWordCoinsOnce();
         grantJiminGiftOnce();
         saveLocal();
-        var hydratePayload = { wc: P.wc, wtot: P.wtot, tot: P.tot, own: P.own, eq: P.eq, wk: P.wk, gr: P.gr, stat: P.stat, ach: P.ach, coinSyncRepairV1: true }; var hydrateWho = String(user || '').replace(/\s+/g,''); if (db && hydrateWho !== '선혜' && hydrateWho !== '최선혜' && hydrateWho !== '최선희' && P.own.length) hydratePayload.own = firebase.firestore.FieldValue.arrayUnion.apply(null,P.own); if (isSunhyeAccount()) { hydratePayload.sunhyeOwnedChars = P.sunhyeOwnedChars || ['c0']; hydratePayload.sunhyeLegacyOwnBackup = P.sunhyeLegacyOwnBackup || []; }
+        var hydratePayload = { wc: P.wc, wtot: P.wtot, tot: P.tot, own: P.own, christmasBought: P.christmasBought || [], eq: P.eq, wk: P.wk, gr: P.gr, stat: P.stat, ach: P.ach, coinSyncRepairV1: true }; var hydrateWho = String(user || '').replace(/\s+/g,''); if (db && hydrateWho !== '선혜' && hydrateWho !== '최선혜' && hydrateWho !== '최선희' && P.own.length) hydratePayload.own = firebase.firestore.FieldValue.arrayUnion.apply(null,P.own); if (isSunhyeAccount()) { hydratePayload.sunhyeOwnedChars = P.sunhyeOwnedChars || ['c0']; hydratePayload.sunhyeLegacyOwnBackup = P.sunhyeLegacyOwnBackup || []; }
         if (repairedCoinBalance) { hydratePayload.gc=P.gc; hydratePayload.coins=P.gc; hydratePayload.sc=P.sc; hydratePayload.completeCoins=P.sc; }
         ref.set(hydratePayload, { merge: true }).then(function () { watchProfile(ref); }).catch(function () { watchProfile(ref); });
       } else {
